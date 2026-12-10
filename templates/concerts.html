@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Concerts{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div><p class="eyebrow">LINEUP</p><h1>Concerts</h1><p class="text-secondary mb-0">Festival lineups, stage by stage.</p></div>
+  <span class="date-chip">{{ concerts|length }} concert{{ 's' if concerts|length != 1 else '' }}</span>
+</header>
+<div class="row g-4">
+  {% if peut_modifier %}
+  <div class="col-12 col-lg-4"><section class="card form-card"><div class="card-body">
+    <h2 class="h5 mb-1">{{ 'Edit concert' if concert else 'Add a concert' }}</h2>
+    <p class="text-secondary small mb-4">Choose a festival and associate its artists.</p>
+    <form method="post" action="{{ url_for('modifier_concert', concert_id=concert.id) if concert else url_for('concerts') }}">
+      <div class="mb-3"><label class="form-label" for="titre">Title</label><input class="form-control" id="titre" name="titre" value="{{ concert.titre if concert else '' }}" required></div>
+      <div class="mb-3"><label class="form-label" for="festival_id">Festival</label><select class="form-select" id="festival_id" name="festival_id" required><option value="">Choose a festival</option>{% for festival_item in festivals %}<option value="{{ festival_item.id }}" {% if concert and concert.festival_id == festival_item.id %}selected{% endif %}>{{ festival_item.nom }}</option>{% endfor %}</select></div>
+      <div class="row g-2">
+        <div class="col-7 mb-3"><label class="form-label" for="date">Date</label><input class="form-control" id="date" name="date" type="date" value="{{ concert.date if concert else '' }}" required></div>
+        <div class="col-5 mb-3"><label class="form-label" for="heure">Time</label><input class="form-control" id="heure" name="heure" type="time" value="{{ concert.heure if concert else '' }}" required></div>
+      </div>
+      <div class="mb-3"><label class="form-label" for="salle">Stage / venue</label><input class="form-control" id="salle" name="salle" value="{{ concert.salle if concert else '' }}" required></div>
+      <div class="mb-4"><label class="form-label" for="artistes">Artists</label>
+        <select class="form-select" id="artistes" name="artistes" multiple size="4" aria-describedby="aide-artistes">{% for artiste in artistes %}<option value="{{ artiste.id }}" {% if concert and artiste.nom in concert.artistes %}selected{% endif %}>{{ artiste.nom }}</option>{% endfor %}</select>
+        <div id="aide-artistes" class="form-text">Hold Ctrl (or ⌘) to select multiple artists.</div>
+      </div>
+      <button class="btn btn-primary" type="submit">{{ 'Save changes' if concert else 'Add concert' }}</button>
+      {% if concert %}<a class="btn btn-link text-secondary" href="{{ url_for('concerts') }}">Cancel</a>{% endif %}
+    </form>
+  </div></section></div>
+  {% endif %}
+  <div class="col-12 {{ 'col-lg-8' if peut_modifier else '' }}"><section class="card table-card">
+    <div class="card-header"><h2 class="h5 mb-0">Schedule</h2></div>
+    <div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>Concert</th><th>Festival</th><th>Date and stage</th><th>Artists</th>{% if peut_modifier %}<th class="text-end">Actions</th>{% endif %}</tr></thead>
+      <tbody>{% for item in concerts %}
+        <tr><td class="fw-semibold">{{ item.titre }}</td><td>{{ item.festival_nom }}</td>
+          <td>{{ item.date }}<div class="small text-secondary">{{ item.heure }} · {{ item.salle }}</div></td>
+          <td>{% for nom_artiste in item.artistes %}<span class="artist-chip">{{ nom_artiste }}</span>{% else %}<span class="text-secondary">To be announced</span>{% endfor %}</td>
+          {% if peut_modifier %}<td class="text-end text-nowrap"><a class="btn btn-sm btn-light" href="{{ url_for('modifier_concert', concert_id=item.id) }}">Edit</a>
+            <form class="d-inline" method="post" action="{{ url_for('supprimer_concert', concert_id=item.id) }}" onsubmit="return confirm('Delete this concert and its associated tickets?');"><button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>
+          </td>{% endif %}</tr>
+      {% else %}<tr><td class="empty-state" colspan="{{ 5 if peut_modifier else 4 }}">No concerts yet.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section></div>
+</div>
+{% endblock %}

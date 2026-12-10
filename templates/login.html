@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-intro">
+    <p class="eyebrow">YOUR FESTIVAL SPACE</p>
+    <h1>Music brings us together.<br><span>Everything else starts here.</span></h1>
+    <p class="lead">Manage your lineup, artists, and ticketing from one simple, shared workspace.</p>
+    <div class="login-note"><span class="note-dot"></span> One platform for your entire event team</div>
+  </div>
+  <div class="card login-card">
+    <div class="card-body">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2 class="h3 mb-2">Log in</h2>
+      <p class="text-secondary mb-4">Enter your credentials to continue.</p>
+      <form method="post" action="{{ url_for('login') }}">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input class="form-control form-control-lg" id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input class="form-control form-control-lg" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-lg w-100" type="submit">Log in <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="demo-access mt-4">
+        <p class="fw-semibold mb-2">Demo accounts</p>
+        <div><span>Admin</span><code>admin / admin123</code></div>
+        <div><span>Event Manager</span><code>manager / manager123</code></div>
+        <div><span>Ticket Officer</span><code>officer / officer123</code></div>
+        <div><span>Customer</span><code>client / client123</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

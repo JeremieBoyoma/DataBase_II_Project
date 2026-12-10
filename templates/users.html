@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div><p class="eyebrow">ADMINISTRATION</p><h1>Users</h1><p class="text-secondary mb-0">Manage user accounts and their access levels.</p></div>
+  <span class="date-chip">{{ utilisateurs|length }} user{{ 's' if utilisateurs|length != 1 else '' }}</span>
+</header>
+<div class="row g-4">
+  <div class="col-12 col-lg-4"><section class="card form-card"><div class="card-body">
+    <h2 class="h5 mb-1">{{ 'Edit user' if edition else 'Create a user' }}</h2><p class="text-secondary small mb-4">{% if edition %}Leave the password blank to keep the current one.{% else %}Assign a role to the new user.{% endif %}</p>
+    <form method="post" action="{{ url_for('modifier_utilisateur', user_id=edition.id) if edition else url_for('users') }}">
+      <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" value="{{ edition.username if edition else '' }}" required></div>
+      <div class="mb-3"><label class="form-label" for="nom_complet">Full name</label><input class="form-control" id="nom_complet" name="nom_complet" value="{{ edition.nom_complet if edition else '' }}" required></div>
+      <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" value="{{ edition.email if edition else '' }}" required></div>
+      <div class="mb-3"><label class="form-label" for="password">Password {{ '(optional)' if edition else '' }}</label><input class="form-control" id="password" name="password" type="password" {% if not edition %}required{% endif %}></div>
+      <div class="mb-4"><label class="form-label" for="role_id">Role</label><select class="form-select" id="role_id" name="role_id" required><option value="">Choose a role</option>{% for role in roles %}<option value="{{ role.id }}" {% if edition and edition.role_id == role.id %}selected{% endif %}>{{ role.nom }}</option>{% endfor %}</select></div>
+      <button class="btn btn-primary" type="submit">{{ 'Save changes' if edition else 'Create account' }}</button>
+      {% if edition %}<a class="btn btn-link text-secondary" href="{{ url_for('users') }}">Cancel</a>{% endif %}
+    </form>
+  </div></section></div>
+  <div class="col-12 col-lg-8"><section class="card table-card"><div class="card-header"><h2 class="h5 mb-0">Existing users</h2></div>
+    <div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>User</th><th>Email</th><th>Role</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>{% for item in utilisateurs %}
+        <tr><td class="fw-semibold">{{ item.nom_complet }}<div class="small text-secondary">@{{ item.username }}</div></td><td>{{ item.email }}</td><td><span class="role-label">{{ item.role }}</span></td>
+          <td class="text-end text-nowrap"><a class="btn btn-sm btn-light" href="{{ url_for('modifier_utilisateur', user_id=item.id) }}">Edit</a>
+            {% if item.id != utilisateur_connecte.id %}<form class="d-inline" method="post" action="{{ url_for('supprimer_utilisateur', user_id=item.id) }}" onsubmit="return confirm('Delete this account and its tickets?');"><button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>{% endif %}
+          </td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section></div>
+</div>
+{% endblock %}

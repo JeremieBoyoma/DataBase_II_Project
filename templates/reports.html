@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Reports</h1><p class="text-secondary mb-0">Track ticket sales, revenue, and the lineup.</p></div></header>
+<section class="row g-3 summary-row mb-4">
+  <div class="col-12 col-md-6"><div class="summary-card"><span>Tickets sold</span><strong>{{ total_tickets }}</strong><small>across all concerts</small></div></div>
+  <div class="col-12 col-md-6"><div class="summary-card"><span>Total revenue</span><strong>{{ '%.2f'|format(revenus_totaux) }} €</strong><small>from ticket sales</small></div></div>
+</section>
+<section class="card table-card mb-4"><div class="card-header"><h2 class="h5 mb-0">Summary by concert</h2></div>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>Concert</th><th>Festival</th><th>Date</th><th>Tickets sold</th><th>Revenue</th></tr></thead>
+    <tbody>{% for ligne in rapport_concerts %}
+      <tr><td class="fw-semibold">{{ ligne.concert.titre }}</td><td>{{ ligne.festival }}</td><td>{{ ligne.concert.date }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
+    {% else %}<tr><td class="empty-state" colspan="5">No concerts to display.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="card table-card"><div class="card-header"><h2 class="h5 mb-0">Summary by festival</h2></div>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>Festival</th><th>Location</th><th>Scheduled concerts</th><th>Tickets sold</th><th>Revenue</th></tr></thead>
+    <tbody>{% for ligne in rapport_festivals %}
+      <tr><td class="fw-semibold">{{ ligne.festival.nom }}</td><td>{{ ligne.festival.lieu }}</td><td>{{ ligne.nombre_concerts }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
+    {% else %}<tr><td class="empty-state" colspan="5">No festivals to display.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}
