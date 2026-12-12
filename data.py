@@ -1,4 +1,4 @@
-"""Mock data and access functions, to be replaced with SQL queries later."""
+
 
 from copy import deepcopy
 
