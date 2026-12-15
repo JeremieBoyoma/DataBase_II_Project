@@ -18,7 +18,10 @@ call venv\Scripts\activate.bat
 echo Installing requirements...
 pip install -r requirements.txt
 
-echo Starting the site. Keep this window open.
+echo Starting FastAPI backend on port 8000...
+start "FastAPI Backend" cmd /k "call venv\Scripts\activate.bat && uvicorn backend.main:app --port 8000"
+
+echo Starting Flask frontend on port 5000...
 start "" cmd /c "timeout /t 3 >nul & start http://127.0.0.1:5000"
 python app.py
 pause

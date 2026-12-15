@@ -1,5 +1,6 @@
 """Flask application for managing a music festival."""
 
+import os
 from datetime import date, datetime
 from functools import wraps
 from math import isfinite
@@ -16,11 +17,11 @@ from flask import (
     url_for,
 )
 
-import data
+import api_client as data
 
 
 app = Flask(__name__)
-app.secret_key = "cle-de-developpement-a-remplacer"
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "cle-de-developpement-a-remplacer")
 
 # These lists control both navigation visibility and route access.
 MODULES_PAR_ROLE = {
@@ -35,8 +36,16 @@ MODULES_PAR_ROLE = {
 def charger_utilisateur():
     """Load the session user for routes and templates."""
     user_id = session.get("user_id")
-    g.user = data.get_user_by_id(user_id) if user_id is not None else None
-    if user_id is not None and g.user is None:
+    if user_id is None:
+        g.user = None
+        return
+    try:
+        g.user = data.get_user_by_id(user_id)
+    except data.BackendUnavailableError as exc:
+        g.user = None
+        flash(str(exc), "danger")
+        return
+    if g.user is None:
         session.clear()
 
 
@@ -139,7 +148,11 @@ def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        utilisateur = data.authenticate_user(username, password)
+        try:
+            utilisateur = data.authenticate_user(username, password)
+        except data.ApiError as exc:
+            flash(str(exc), "danger")
+            return render_template("login.html")
         if utilisateur:
             session.clear()
             session["user_id"] = utilisateur["id"]
@@ -161,9 +174,9 @@ def logout():
 def dashboard():
     festivals = data.get_festivals()
     concerts = data.get_concerts()
-    tickets = data.get_tickets()
-    if g.user["role"] == "Customer":
-        tickets = [ticket for ticket in tickets if ticket["user_id"] == g.user["id"]]
+    tickets = data.get_tickets(
+        customer_name=g.user["nom_complet"] if g.user["role"] == "Customer" else None
+    )
 
     cartes = {
         "festivals": {
@@ -458,28 +471,30 @@ def tickets():
         except (TypeError, ValueError):
             prix = 0
         user_id = g.user["id"] if est_client else identifiant_formulaire("user_id")
-        types_valides = ("Standard", "VIP", "Student")
+        types_valides = ("Regular", "VIP", "Student", "Standard")
+        customer = data.get_user_by_id(user_id) if user_id else None
         if not concert_id or not user_id or not type_ticket or request.form.get("prix", "").strip() == "":
             flash("All fields are required.", "danger")
         elif type_ticket not in types_valides or not isfinite(prix) or prix <= 0:
             flash("The ticket type or price is invalid. Price must be greater than zero.", "danger")
-        elif not data.get_concert_by_id(concert_id) or not data.get_user_by_id(user_id):
+        elif not data.get_concert_by_id(concert_id) or not customer:
             flash("The selected concert or user was not found.", "danger")
         else:
-            data.add_ticket(concert_id, user_id, type_ticket, prix, date.today().isoformat())
+            data.add_ticket(concert_id, customer["nom_complet"], type_ticket, prix)
             flash("Ticket recorded successfully.", "success")
             return redirect(url_for("tickets"))
 
     filtre = request.args.get("concert_id", "").strip()
-    tous_les_tickets = data.get_tickets()
-    if est_client:
-        tous_les_tickets = [ticket for ticket in tous_les_tickets if ticket["user_id"] == g.user["id"]]
+    filtre_id = None
     if filtre:
         try:
             filtre_id = int(filtre)
         except ValueError:
             filtre_id = -1
-        tous_les_tickets = [ticket for ticket in tous_les_tickets if ticket["concert_id"] == filtre_id]
+    tous_les_tickets = data.get_tickets(
+        concert_id=filtre_id,
+        customer_name=g.user["nom_complet"] if est_client else None,
+    )
     return render_template(
         "tickets.html",
         tickets=tous_les_tickets,
@@ -506,36 +521,13 @@ def supprimer_ticket(ticket_id):
 @login_required
 @role_required("Admin", "Event Manager")
 def reports():
-    concerts = data.get_concerts()
-    festivals = data.get_festivals()
-    tickets = data.get_tickets()
-    rapport_concerts = []
-    for concert in concerts:
-        billets = [ticket for ticket in tickets if ticket["concert_id"] == concert["id"]]
-        festival = data.get_festival_by_id(concert["festival_id"])
-        rapport_concerts.append({
-            "concert": concert,
-            "festival": festival["nom"] if festival else "Festival deleted",
-            "nombre_tickets": len(billets),
-            "revenus": sum(ticket["prix"] for ticket in billets),
-        })
-
-    rapport_festivals = []
-    for festival in festivals:
-        ids_concerts = {concert["id"] for concert in concerts if concert["festival_id"] == festival["id"]}
-        billets = [ticket for ticket in tickets if ticket["concert_id"] in ids_concerts]
-        rapport_festivals.append({
-            "festival": festival,
-            "nombre_concerts": len(ids_concerts),
-            "nombre_tickets": len(billets),
-            "revenus": sum(ticket["prix"] for ticket in billets),
-        })
+    rapport = data.get_reports()
     return render_template(
         "reports.html",
-        rapport_concerts=rapport_concerts,
-        rapport_festivals=rapport_festivals,
-        total_tickets=len(tickets),
-        revenus_totaux=sum(ticket["prix"] for ticket in tickets),
+        rapport_concerts=rapport["rapport_concerts"],
+        rapport_festivals=rapport["rapport_festivals"],
+        total_tickets=rapport["total_tickets"],
+        revenus_totaux=rapport["revenus_totaux"],
     )
 
 
@@ -605,5 +597,22 @@ def acces_interdit(_erreur):
     return render_template("403.html"), 403
 
 
+@app.errorhandler(data.BackendUnavailableError)
+def backend_indisponible(erreur):
+    flash(str(erreur), "danger")
+    session.clear()
+    return render_template("login.html"), 503
+
+
+@app.errorhandler(data.ApiError)
+def erreur_api(erreur):
+    flash(str(erreur), "danger")
+    return redirect(request.referrer or url_for("dashboard"))
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("FLASK_DEBUG", "true").lower() == "true",
+    )

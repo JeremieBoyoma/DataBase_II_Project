@@ -11,7 +11,7 @@
     <form method="post" action="{{ url_for('tickets') }}">
       <div class="mb-3"><label class="form-label" for="concert_id">Concert</label><select class="form-select" id="concert_id" name="concert_id" required><option value="">Choose a concert</option>{% for concert in concerts %}<option value="{{ concert.id }}">{{ concert.titre }} · {{ concert.date }}</option>{% endfor %}</select></div>
       {% if not est_client %}<div class="mb-3"><label class="form-label" for="user_id">Customer</label><select class="form-select" id="user_id" name="user_id" required><option value="">Choose a customer</option>{% for utilisateur in utilisateurs if utilisateur.role == 'Customer' %}<option value="{{ utilisateur.id }}">{{ utilisateur.nom_complet }} ({{ utilisateur.username }})</option>{% endfor %}</select></div>{% endif %}
-      <div class="mb-3"><label class="form-label" for="type_ticket">Ticket type</label><select class="form-select" id="type_ticket" name="type_ticket" required><option value="">Choose a type</option><option>Standard</option><option>VIP</option><option>Student</option></select></div>
+      <div class="mb-3"><label class="form-label" for="type_ticket">Ticket type</label><select class="form-select" id="type_ticket" name="type_ticket" required><option value="">Choose a type</option><option>Regular</option><option>VIP</option><option>Student</option></select></div>
       <div class="mb-4"><label class="form-label" for="prix">Price (€)</label><input class="form-control" id="prix" name="prix" type="number" min="0.01" step="0.01" placeholder="45.00" required></div>
       <button class="btn btn-primary" type="submit">{{ 'Buy ticket' if est_client else 'Save ticket' }}</button>
     </form>
