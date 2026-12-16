@@ -363,12 +363,14 @@ def get_reports():
     return {
         "total_tickets": raw["total_tickets"],
         "revenus_totaux": raw["revenus_totaux"],
+        "prix_moyen": raw.get("prix_moyen", 0.0),
         "rapport_concerts": [
             {
                 "concert": _map_concert(item["concert"]),
                 "festival": item["festival"],
                 "nombre_tickets": item["nombre_tickets"],
                 "revenus": item["revenus"],
+                "prix_moyen": item.get("prix_moyen", 0.0),
             }
             for item in raw["rapport_concerts"]
         ],
@@ -381,4 +383,8 @@ def get_reports():
             }
             for item in raw["rapport_festivals"]
         ],
+        "rapport_types_tickets": raw.get("rapport_types_tickets", []),
+        "concerts_au_dessus_moyenne": raw.get("concerts_au_dessus_moyenne", []),
+        "rapport_artistes": raw.get("rapport_artistes", []),
+        "audit_logs": raw.get("audit_logs", []),
     }

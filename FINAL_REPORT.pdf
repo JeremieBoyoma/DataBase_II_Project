@@ -1,0 +1,522 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 1981 >>
+stream
+BT 0.06 0.30 0.51 rg /F2 18 Tf 133 728.0 Td (CYPRUS INTERNATIONAL UNIVERSITY) Tj ET
+BT 0.12 0.16 0.23 rg /F2 13 Tf 90 702.0 Td (CMPE344 - Database Management Systems and Programming II) Tj ET
+BT 0.06 0.09 0.16 rg /F2 20 Tf 163 647.0 Td (Stage & Sounds \(musicfestivaldb\)) Tj ET
+BT 0.28 0.33 0.41 rg /F1 11.5 Tf 108 625.0 Td (Music Festival & Concert Management System - Term Project Report) Tj ET
+0.06 0.30 0.51 RG 1.2 w 48 580.0 m 547 580.0 l S
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 556.0 Td (Instructor:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 556.0 Td (Prof. Dr. Melike Sah Direkoglu) Tj ET
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 532.0 Td (Submission Date:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 532.0 Td (20 December 2026) Tj ET
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 508.0 Td (Group Member 1:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 508.0 Td ([Student Name 1] - [Student Number 1]) Tj ET
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 484.0 Td (Group Member 2:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 484.0 Td ([Student Name 2] - [Student Number 2]) Tj ET
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 460.0 Td (Public GitHub Repo:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 460.0 Td ([Paste Public GitHub Repository URL]) Tj ET
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 436.0 Td (Live Render URL:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 436.0 Td ([Paste Live Render Web App URL]) Tj ET
+BT 0.06 0.30 0.51 rg /F2 10.5 Tf 68 412.0 Td (Cloud Database:) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 213 412.0 Td (Supabase \(PostgreSQL\)) Tj ET
+0.97 0.98 0.99 rg 48 310.0 499 52.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 310.0 499 52.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 346.0 Td (NOTE FOR FINAL SUBMISSION) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 332.0 Td (Fill in group member names, GitHub/Render links, and screenshots \(see FINAL_REPORT.html) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 319.0 Td (for easy editing\).) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 1 of 8) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 6066 >>
+stream
+BT 0.06 0.30 0.51 rg /F2 15 Tf 48 778.0 Td (1. Introduction) Tj ET
+0.06 0.30 0.51 RG 1.4 w 48 772.0 m 547 772.0 l S
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 756.0 Td (Stage & Sounds \(musicfestivaldb\) is a database-driven web application built for managing music) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 742.0 Td (festivals, concert schedules, artist lineups, ticket sales, user accounts, and management) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 728.0 Td (revenue analytics. All persistent records and validation constraints are stored in a cloud) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 714.0 Td (PostgreSQL database hosted on Supabase, while the web application runs on Render.) Tj ET
+BT 0.06 0.09 0.16 rg /F2 10.5 Tf 48 692.0 Td (1.1 Business Rules & User Roles) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 678.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 678.0 Td (Festivals & Concerts: Each festival defines start_date and end_date \(end_date >=) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 664.0 Td (start_date\). Every concert belongs to a festival and must fall within its festival dates.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 648.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 648.0 Td (Artists \(Many-to-Many\): Artists and concerts are connected through the concert_artists) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 634.0 Td (junction table.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 618.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 618.0 Td (Ticketing & Auditing: Ticket prices must be positive \(> 0\), types are Regular, VIP, Student,) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 604.0 Td (or Standard, and every insert/delete is logged automatically in ticket_audit_log.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 588.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 588.0 Td (Admin: Full access to festivals, concerts, artists, tickets, reports, and user/role) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 574.0 Td (management.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 558.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 558.0 Td (Event Manager: Manages festivals, concerts, and artists, and views management reports.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 542.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 542.0 Td (Ticket Officer: Views concerts and sells/manages tickets.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 526.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 526.0 Td (Customer: Browses festivals/concerts, purchases tickets, and views only their own bookings.) Tj ET
+BT 0.06 0.09 0.16 rg /F2 10.5 Tf 48 506.0 Td (1.2 Software Architecture) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 492.0 Td (HTML Templates \(templates/\) -> Flask Frontend \(app.py\) -> HTTP Bridge \(api_client.py\) ->) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 478.0 Td (FastAPI Backend \(backend/main.py + schemas.py\) -> PostgreSQL Layer \(backend/database.py via) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 464.0 Td (psycopg\) -> Supabase PostgreSQL. Both servers launch together via start.py.) Tj ET
+BT 0.06 0.30 0.51 rg /F2 15 Tf 48 436.0 Td (2. Database Design & Implementation) Tj ET
+0.06 0.30 0.51 RG 1.4 w 48 430.0 m 547 430.0 l S
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 408.0 Td (2.1 Relational Model \(8 Tables\)) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 403.0 m 547 403.0 l S
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 389.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 389.0 Td (1. roles\(PK role_id, role_name UNIQUE NOT NULL\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 373.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 373.0 Td (2. users\(PK user_id, username UNIQUE NOT NULL, password NOT NULL, full_name, email, FK) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 359.0 Td (role_id -> roles\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 343.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 343.0 Td (3. festivals\(PK festival_id, festival_name NOT NULL, location, start_date, end_date\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 327.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 327.0 Td (4. concerts\(PK concert_id, FK festival_id -> festivals, concert_name, concert_date, venue\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 311.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 311.0 Td (5. artists\(PK artist_id, artist_name, genre, country\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 295.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 295.0 Td (6. concert_artists\(PK concert_artist_id, FK concert_id -> concerts, FK artist_id -> artists,) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 281.0 Td (performance_time\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 265.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 265.0 Td (7. tickets\(PK ticket_id, FK concert_id -> concerts, customer_name, ticket_type, price,) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 251.0 Td (purchase_date\)) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 235.0 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 235.0 Td (8. ticket_audit_log\(PK audit_id, ticket_id, concert_id, customer_name, action NOT NULL,) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 221.0 Td (price, changed_at DEFAULT CURRENT_TIMESTAMP\)) Tj ET
+0.97 0.98 0.99 rg 48 157.0 499 52.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 157.0 499 52.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 193.0 Td ([DIAGRAM / SCREENSHOT 1 - ER Diagram]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 179.0 Td (Attach your exported ER Diagram image \(see Figure 1 in FINAL_REPORT.html or Supabase) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 166.0 Td (Schema Visualizer\).) Tj ET
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 137.0 Td (2.2 Data Definition Language \(DDL\)) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 132.0 m 547 132.0 l S
+0.95 0.96 0.98 rg 48 68.0 499 56.0 re f
+0.06 0.30 0.51 rg 48 68.0 3 56.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 112.0 Td (CREATE TABLE IF NOT EXISTS roles \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 100.5 Td (    role_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 89.0 Td (    role_name VARCHAR\(50\) UNIQUE NOT NULL) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 77.5 Td (\);) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 2 of 8) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5847 >>
+stream
+0.95 0.96 0.98 rg 48 289.5 499 504.5 re f
+0.06 0.30 0.51 rg 48 289.5 3 504.5 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 782.0 Td (CREATE TABLE IF NOT EXISTS users \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 770.5 Td (    user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 759.0 Td (    username VARCHAR\(50\) UNIQUE NOT NULL, password VARCHAR\(255\) NOT NULL,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 747.5 Td (    full_name VARCHAR\(100\), email VARCHAR\(100\), role_id INTEGER,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 736.0 Td (    CONSTRAINT fk_users_role FOREIGN KEY \(role_id\) REFERENCES roles\(role_id\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 724.5 Td (\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 713.0 Td (CREATE TABLE IF NOT EXISTS festivals \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 701.5 Td (    festival_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 690.0 Td (    festival_name VARCHAR\(100\) NOT NULL, location VARCHAR\(100\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 678.5 Td (    start_date DATE, end_date DATE) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 667.0 Td (\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 655.5 Td (CREATE TABLE IF NOT EXISTS concerts \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 644.0 Td (    concert_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 632.5 Td (    festival_id INTEGER, concert_name VARCHAR\(100\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 621.0 Td (    concert_date TIMESTAMP, venue VARCHAR\(100\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 609.5 Td (    CONSTRAINT fk_concerts_festival FOREIGN KEY \(festival_id\) REFERENCES ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 598.0 Td (festivals\(festival_id\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 586.5 Td (\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 575.0 Td (CREATE TABLE IF NOT EXISTS artists \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 563.5 Td (    artist_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 552.0 Td (    artist_name VARCHAR\(100\), genre VARCHAR\(50\), country VARCHAR\(50\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 540.5 Td (\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 529.0 Td (CREATE TABLE IF NOT EXISTS concert_artists \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 517.5 Td (    concert_artist_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 506.0 Td (    concert_id INTEGER, artist_id INTEGER, performance_time TIMESTAMP,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 494.5 Td (    CONSTRAINT fk_concertartists_concert FOREIGN KEY \(concert_id\) REFERENCES ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 483.0 Td (concerts\(concert_id\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 471.5 Td (    CONSTRAINT fk_concertartists_artist FOREIGN KEY \(artist_id\) REFERENCES ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 460.0 Td (artists\(artist_id\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 448.5 Td (\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 437.0 Td (CREATE TABLE IF NOT EXISTS tickets \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 425.5 Td (    ticket_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 414.0 Td (    concert_id INTEGER, customer_name VARCHAR\(100\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 402.5 Td (    ticket_type VARCHAR\(50\), price NUMERIC\(10,2\), purchase_date DATE,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 391.0 Td (    CONSTRAINT fk_tickets_concert FOREIGN KEY \(concert_id\) REFERENCES ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 379.5 Td (concerts\(concert_id\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 368.0 Td (\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 356.5 Td (CREATE TABLE IF NOT EXISTS ticket_audit_log \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 345.0 Td (    audit_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 333.5 Td (    ticket_id INTEGER, concert_id INTEGER, customer_name VARCHAR\(100\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 322.0 Td (    action VARCHAR\(20\) NOT NULL, price NUMERIC\(10, 2\),) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 310.5 Td (    changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 299.0 Td (\);) Tj ET
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 271.5 Td (2.3 Data Manipulation Language \(DML\)) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 266.5 m 547 266.5 l S
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 252.5 Td (Seed records are loaded from backend/schema.sql \(4 roles, 11 users, 5 festivals, 6 concerts, 5) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 238.5 Td (artists, 6 concert_artists links, 9 tickets\). Live operations execute parameterized INSERT,) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 224.5 Td (UPDATE, and DELETE statements in backend/database.py:) Tj ET
+0.95 0.96 0.98 rg 48 110.5 499 102.0 re f
+0.06 0.30 0.51 rg 48 110.5 3 102.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 200.5 Td (INSERT INTO festivals \(festival_name, location, start_date, end_date\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 189.0 Td (VALUES \(%s, %s, %s, %s\) RETURNING festival_id, festival_name, location, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 177.5 Td (start_date, end_date;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 166.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 154.5 Td (UPDATE artists SET artist_name = %s, genre = %s, country = %s) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 143.0 Td (WHERE artist_id = %s RETURNING artist_id, artist_name, genre, country;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 131.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 120.0 Td (DELETE FROM tickets WHERE ticket_id = %s RETURNING ticket_id;) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 3 of 8) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 6229 >>
+stream
+0.97 0.98 0.99 rg 48 753.0 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 753.0 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 776.0 Td ([SCREENSHOT 2 - Supabase Table Editor]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 762.0 Td (Attach a screenshot of your populated tables in Supabase Table Editor.) Tj ET
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 733.0 Td (2.4 Statistical Management SQL Queries \(7 Queries\)) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 728.0 m 547 728.0 l S
+0.95 0.96 0.98 rg 48 66.0 499 654.0 re f
+0.06 0.30 0.51 rg 48 66.0 3 654.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 708.0 Td (-- Query 1: Overall Ticket KPIs \(COUNT, SUM, AVG\) | Output: 9 tickets, 985.00 EUR,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 696.5 Td ( avg 109.44 EUR) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 685.0 Td (SELECT COUNT\(*\)::int AS total_tickets,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 673.5 Td (       COALESCE\(SUM\(price\), 0\)::float AS revenus_totaux,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 662.0 Td (       COALESCE\(AVG\(price\), 0\)::float AS prix_moyen) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 650.5 Td (FROM tickets;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 639.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 627.5 Td (-- Query 2: Sales, Revenue & Avg Price by Concert \(LEFT JOIN, GROUP BY, ORDER BY\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 616.0 Td (SELECT c.concert_id, c.concert_name, COALESCE\(f.festival_name, 'Festival deleted'\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 604.5 Td ( AS festival,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 593.0 Td (       COUNT\(t.ticket_id\)::int AS nombre_tickets,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 581.5 Td (       COALESCE\(SUM\(t.price\), 0\)::float AS revenus,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 570.0 Td (       COALESCE\(AVG\(t.price\), 0\)::float AS prix_moyen) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 558.5 Td (FROM concerts c) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 547.0 Td (LEFT JOIN festivals f ON c.festival_id = f.festival_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 535.5 Td (LEFT JOIN tickets t ON c.concert_id = t.concert_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 524.0 Td (GROUP BY c.concert_id, f.festival_name ORDER BY revenus DESC, c.concert_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 512.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 501.0 Td (-- Query 3: Festival Summary using get_festival_revenue\(\) stored function) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 489.5 Td (SELECT f.festival_id, f.festival_name, f.location,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 478.0 Td (       COUNT\(DISTINCT c.concert_id\)::int AS nombre_concerts,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 466.5 Td (       COUNT\(t.ticket_id\)::int AS nombre_tickets,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 455.0 Td (       get_festival_revenue\(f.festival_id\)::float AS revenus) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 443.5 Td (FROM festivals f) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 432.0 Td (LEFT JOIN concerts c ON f.festival_id = c.festival_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 420.5 Td (LEFT JOIN tickets t ON c.concert_id = t.concert_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 409.0 Td (GROUP BY f.festival_id ORDER BY revenus DESC, f.festival_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 397.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 386.0 Td (-- Query 4: Breakdown by Ticket Type | Output: Regular \(6, 505.00 EUR\), VIP \(3, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 374.5 Td (480.00 EUR\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 363.0 Td (SELECT ticket_type, COUNT\(*\)::int AS nombre_tickets,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 351.5 Td (       COALESCE\(SUM\(price\), 0\)::float AS revenus,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 340.0 Td (       COALESCE\(AVG\(price\), 0\)::float AS prix_moyen) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 328.5 Td (FROM tickets GROUP BY ticket_type ORDER BY revenus DESC, ticket_type;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 317.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 305.5 Td (-- Query 5: Above-Average Ticket Sales by Concert \(Subquery + JOIN + GROUP BY\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 294.0 Td (SELECT c.concert_name, COALESCE\(f.festival_name, 'Festival deleted'\) AS festival,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 282.5 Td (       COUNT\(t.ticket_id\)::int AS nombre_tickets,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 271.0 Td (       COALESCE\(SUM\(t.price\), 0\)::float AS revenus) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 259.5 Td (FROM tickets t) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 248.0 Td (JOIN concerts c ON t.concert_id = c.concert_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 236.5 Td (LEFT JOIN festivals f ON c.festival_id = f.festival_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 225.0 Td (WHERE t.price > \(SELECT AVG\(price\) FROM tickets\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 213.5 Td (GROUP BY c.concert_id, c.concert_name, f.festival_name ORDER BY revenus DESC, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 202.0 Td (c.concert_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 190.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 179.0 Td (-- Query 6: Artist Lineup & Revenue Summary \(4-Table LEFT JOIN + COUNT DISTINCT\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 167.5 Td (SELECT a.artist_name, a.genre, a.country,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 156.0 Td (       COUNT\(DISTINCT ca.concert_id\)::int AS nombre_concerts,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 144.5 Td (       COUNT\(t.ticket_id\)::int AS nombre_tickets,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 133.0 Td (       COALESCE\(SUM\(t.price\), 0\)::float AS revenus) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 121.5 Td (FROM artists a) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 110.0 Td (LEFT JOIN concert_artists ca ON a.artist_id = ca.artist_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 98.5 Td (LEFT JOIN concerts c ON ca.concert_id = c.concert_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 87.0 Td (LEFT JOIN tickets t ON c.concert_id = t.concert_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 75.5 Td (GROUP BY a.artist_id, a.artist_name, a.genre, a.country) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 4 of 8) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 5809 >>
+stream
+0.95 0.96 0.98 rg 48 715.0 499 79.0 re f
+0.06 0.30 0.51 rg 48 715.0 3 79.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 782.0 Td (ORDER BY nombre_concerts DESC, revenus DESC, a.artist_name;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 770.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 759.0 Td (-- Query 7: Recent Ticket Audit Log \(Trigger Output History\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 747.5 Td (SELECT audit_id, ticket_id, concert_id, customer_name, action, price::float AS ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 736.0 Td (price, changed_at) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 724.5 Td (FROM ticket_audit_log ORDER BY audit_id DESC LIMIT 20;) Tj ET
+0.97 0.98 0.99 rg 48 668.0 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 668.0 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 691.0 Td ([SCREENSHOT 3 - Statistical Query Outputs]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 677.0 Td (Attach screenshots from Supabase SQL Editor and /rapports showing the 7 report results.) Tj ET
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 648.0 Td (2.5 PL/pgSQL Triggers, Stored Procedures & Functions \(8 Blocks\)) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 643.0 m 547 643.0 l S
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 629.0 Td (Defined in backend/procedures_and_triggers.sql \(4 Triggers, 2 Stored Procedures, 2 Stored) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 48 615.0 Td (Functions\):) Tj ET
+0.95 0.96 0.98 rg 48 64.0 499 539.0 re f
+0.06 0.30 0.51 rg 48 64.0 3 539.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 591.0 Td (-- 1. trg_check_festival_dates \(BEFORE INSERT OR UPDATE ON festivals\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 579.5 Td (CREATE OR REPLACE FUNCTION fn_check_festival_dates\(\) RETURNS TRIGGER AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 568.0 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 556.5 Td (    IF NEW.end_date < NEW.start_date THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 545.0 Td (        RAISE EXCEPTION 'End date \(%\) cannot be before start date \(%\).', ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 533.5 Td (NEW.end_date, NEW.start_date;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 522.0 Td (    END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 510.5 Td (    IF TG_OP = 'UPDATE' AND EXISTS \() Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 499.0 Td (        SELECT 1 FROM concerts WHERE festival_id = NEW.festival_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 487.5 Td (          AND \(concert_date::date < NEW.start_date OR concert_date::date > ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 476.0 Td (NEW.end_date\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 464.5 Td (    \) THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 453.0 Td (        RAISE EXCEPTION 'Festival dates must include all of its scheduled ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 441.5 Td (concerts.';) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 430.0 Td (    END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 418.5 Td (    RETURN NEW;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 407.0 Td (END; $$ LANGUAGE plpgsql;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 395.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 384.0 Td (-- 2. trg_check_concert_dates \(BEFORE INSERT OR UPDATE ON concerts\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 372.5 Td (CREATE OR REPLACE FUNCTION fn_check_concert_dates\(\) RETURNS TRIGGER AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 361.0 Td (DECLARE v_start DATE; v_end DATE;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 349.5 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 338.0 Td (    SELECT start_date, end_date INTO v_start, v_end FROM festivals WHERE ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 326.5 Td (festival_id = NEW.festival_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 315.0 Td (    IF NOT FOUND THEN RAISE EXCEPTION 'Festival ID % does not exist.', ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 303.5 Td (NEW.festival_id; END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 292.0 Td (    IF NEW.concert_date::date < v_start OR NEW.concert_date::date > v_end THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 280.5 Td (        RAISE EXCEPTION 'Concert date \(%\) must fall between % and %.', ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 269.0 Td (NEW.concert_date::date, v_start, v_end;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 257.5 Td (    END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 246.0 Td (    RETURN NEW;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 234.5 Td (END; $$ LANGUAGE plpgsql;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 223.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 211.5 Td (-- 3. trg_validate_ticket \(BEFORE INSERT OR UPDATE ON tickets\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 200.0 Td (CREATE OR REPLACE FUNCTION fn_validate_ticket\(\) RETURNS TRIGGER AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 188.5 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 177.0 Td (    IF NEW.price IS NULL OR NEW.price <= 0 THEN RAISE EXCEPTION 'Ticket price must) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 165.5 Td ( be > 0.'; END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 154.0 Td (    IF NEW.ticket_type NOT IN \('Regular', 'VIP', 'Student', 'Standard'\) THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 142.5 Td (        RAISE EXCEPTION 'Invalid ticket type: %.', NEW.ticket_type;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 131.0 Td (    END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 119.5 Td (    IF NEW.purchase_date IS NULL THEN NEW.purchase_date := CURRENT_DATE; END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 108.0 Td (    RETURN NEW;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 96.5 Td (END; $$ LANGUAGE plpgsql;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 85.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 73.5 Td (-- 4. trg_audit_ticket_changes \(AFTER INSERT OR DELETE ON tickets\)) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 5 of 8) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 5840 >>
+stream
+0.95 0.96 0.98 rg 48 71.0 499 723.0 re f
+0.06 0.30 0.51 rg 48 71.0 3 723.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 782.0 Td (CREATE OR REPLACE FUNCTION fn_audit_ticket_changes\(\) RETURNS TRIGGER AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 770.5 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 759.0 Td (    IF TG_OP = 'INSERT' THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 747.5 Td (        INSERT INTO ticket_audit_log \(ticket_id, concert_id, customer_name, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 736.0 Td (action, price\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 724.5 Td (        VALUES \(NEW.ticket_id, NEW.concert_id, NEW.customer_name, 'SOLD', ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 713.0 Td (NEW.price\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 701.5 Td (        RETURN NEW;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 690.0 Td (    ELSIF TG_OP = 'DELETE' THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 678.5 Td (        INSERT INTO ticket_audit_log \(ticket_id, concert_id, customer_name, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 667.0 Td (action, price\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 655.5 Td (        VALUES \(OLD.ticket_id, OLD.concert_id, OLD.customer_name, 'DELETED', ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 644.0 Td (OLD.price\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 632.5 Td (        RETURN OLD;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 621.0 Td (    END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 609.5 Td (    RETURN NULL;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 598.0 Td (END; $$ LANGUAGE plpgsql;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 586.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 575.0 Td (-- 5 & 6. Stored Procedures: delete_festival_cascade & delete_concert_cascade) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 563.5 Td (CREATE OR REPLACE PROCEDURE delete_festival_cascade\(p_festival_id INTEGER\) ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 552.0 Td (LANGUAGE plpgsql AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 540.5 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 529.0 Td (    DELETE FROM tickets WHERE concert_id IN \(SELECT concert_id FROM concerts WHERE) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 517.5 Td ( festival_id = p_festival_id\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 506.0 Td (    DELETE FROM concert_artists WHERE concert_id IN \(SELECT concert_id FROM ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 494.5 Td (concerts WHERE festival_id = p_festival_id\);) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 483.0 Td (    DELETE FROM concerts WHERE festival_id = p_festival_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 471.5 Td (    DELETE FROM festivals WHERE festival_id = p_festival_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 460.0 Td (END; $$;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 448.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 437.0 Td (CREATE OR REPLACE PROCEDURE delete_concert_cascade\(p_concert_id INTEGER\) LANGUAGE ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 425.5 Td (plpgsql AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 414.0 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 402.5 Td (    DELETE FROM tickets WHERE concert_id = p_concert_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 391.0 Td (    DELETE FROM concert_artists WHERE concert_id = p_concert_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 379.5 Td (    DELETE FROM concerts WHERE concert_id = p_concert_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 368.0 Td (END; $$;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 356.5 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 345.0 Td (-- 7 & 8. Stored Functions: sell_ticket & get_festival_revenue) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 333.5 Td (CREATE OR REPLACE FUNCTION sell_ticket\(p_concert_id INTEGER, p_customer_name ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 322.0 Td (VARCHAR,) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 310.5 Td (    p_ticket_type VARCHAR, p_price NUMERIC, p_purchase_date DATE DEFAULT ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 299.0 Td (CURRENT_DATE\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 287.5 Td (RETURNS INTEGER LANGUAGE plpgsql AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 276.0 Td (DECLARE v_ticket_id INTEGER;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 264.5 Td (BEGIN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 253.0 Td (    IF NOT EXISTS \(SELECT 1 FROM concerts WHERE concert_id = p_concert_id\) THEN) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 241.5 Td (        RAISE EXCEPTION 'Concert ID % does not exist.', p_concert_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 230.0 Td (    END IF;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 218.5 Td (    INSERT INTO tickets \(concert_id, customer_name, ticket_type, price, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 207.0 Td (purchase_date\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 195.5 Td (    VALUES \(p_concert_id, p_customer_name, p_ticket_type, p_price, ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 184.0 Td (p_purchase_date\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 172.5 Td (    RETURNING ticket_id INTO v_ticket_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 161.0 Td (    RETURN v_ticket_id;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 149.5 Td (END; $$;) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 138.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 126.5 Td (CREATE OR REPLACE FUNCTION get_festival_revenue\(p_festival_id INTEGER\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 115.0 Td (RETURNS NUMERIC\(10, 2\) LANGUAGE sql AS $$) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 103.5 Td (    SELECT COALESCE\(SUM\(t.price\), 0.00\)::NUMERIC\(10, 2\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 92.0 Td (    FROM concerts c JOIN tickets t ON c.concert_id = t.concert_id) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 80.5 Td (    WHERE c.festival_id = p_festival_id;) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 6 of 8) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 5193 >>
+stream
+0.95 0.96 0.98 rg 48 772.5 499 21.5 re f
+0.06 0.30 0.51 rg 48 772.5 3 21.5 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 782.0 Td ($$;) Tj ET
+0.97 0.98 0.99 rg 48 712.5 499 52.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 712.5 499 52.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 748.5 Td ([SCREENSHOT 4 - PL/pgSQL Execution Outputs]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 734.5 Td (Attach screenshots of sell_ticket\(\), get_festival_revenue\(1\), and ticket_audit_log in) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 721.5 Td (Supabase.) Tj ET
+BT 0.06 0.30 0.51 rg /F2 15 Tf 48 688.5 Td (3. Software Implementation & Connection Code) Tj ET
+0.06 0.30 0.51 RG 1.4 w 48 682.5 m 547 682.5 l S
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 660.5 Td (3.1 Database Connection & Frontend-Backend Communication) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 655.5 m 547 655.5 l S
+0.95 0.96 0.98 rg 48 430.5 499 217.0 re f
+0.06 0.30 0.51 rg 48 430.5 3 217.0 re f
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 635.5 Td (# backend/database.py) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 624.0 Td (DATABASE_URL = os.getenv\("DATABASE_URL", ""\).strip\(\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 612.5 Td (def _get_connection\(\):) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 601.0 Td (    kwargs = {"row_factory": dict_row, "prepare_threshold": None}) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 589.5 Td (    if "supabase" in DATABASE_URL and "sslmode=" not in DATABASE_URL:) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 578.0 Td (        kwargs["sslmode"] = "require") Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 566.5 Td (    return psycopg.connect\(DATABASE_URL, **kwargs\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 555.0 Td () Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 543.5 Td (# api_client.py) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 532.0 Td (API_BASE_URL = os.getenv\("API_BASE_URL", ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 520.5 Td ("http://127.0.0.1:8000"\).strip\(\).rstrip\("/"\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 509.0 Td (def _request\(method, path, **kwargs\):) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 497.5 Td (    response = requests.request\(method, f"{API_BASE_URL}{path}", ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 486.0 Td (timeout=REQUEST_TIMEOUT, **kwargs\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 474.5 Td (    if response.status_code == 404: return None) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 463.0 Td (    if response.status_code >= 400: raise ApiError\(response.json\(\).get\("detail", ) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 451.5 Td ("Backend error"\), response.status_code\)) Tj ET
+BT 0.10 0.14 0.20 rg /F3 8.3 Tf 58 440.0 Td (    return response.json\(\)) Tj ET
+BT 0.06 0.30 0.51 rg /F2 12 Tf 48 412.5 Td (3.2 Development & Application Screenshots) Tj ET
+0.80 0.84 0.88 RG 0.6 w 48 407.5 m 547 407.5 l S
+0.97 0.98 0.99 rg 48 358.5 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 358.5 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 381.5 Td ([SCREENSHOT 5 - Development Environment]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 367.5 Td (VS Code project files + Render deployment logs/dashboard.) Tj ET
+0.97 0.98 0.99 rg 48 309.5 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 309.5 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 332.5 Td ([SCREENSHOT 6 - Login & Dashboard]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 318.5 Td (templates/login.html and templates/dashboard.html \(Admin vs Customer role cards\).) Tj ET
+0.97 0.98 0.99 rg 48 260.5 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 260.5 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 283.5 Td ([SCREENSHOT 7 - Festivals & Concerts]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 269.5 Td (templates/festivals.html and templates/concerts.html \(CRUD + artist lineup\).) Tj ET
+0.97 0.98 0.99 rg 48 211.5 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 211.5 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 234.5 Td ([SCREENSHOT 8 - Artists, Tickets & Users]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 220.5 Td (templates/artists.html, templates/tickets.html \(sell_ticket\), and templates/users.html.) Tj ET
+0.97 0.98 0.99 rg 48 162.5 499 39.0 re f
+[4 3] 0 d 0.4 0.45 0.55 RG 1 w 48 162.5 499 39.0 re S [] 0 d
+BT 0.06 0.30 0.51 rg /F2 9.5 Tf 60 185.5 Td ([SCREENSHOT 9 - Reports & Audit Log]) Tj ET
+BT 0.28 0.33 0.41 rg /F1 8.8 Tf 60 171.5 Td (templates/reports.html showing all 7 SQL queries and trigger audit log.) Tj ET
+BT 0.06 0.30 0.51 rg /F2 15 Tf 48 138.5 Td (4. GitHub Repository & Cloud Deployment) Tj ET
+0.06 0.30 0.51 RG 1.4 w 48 132.5 m 547 132.5 l S
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 116.5 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 116.5 Td (GitHub Repository: Set to PUBLIC before submission, containing source code,) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 102.5 Td (backend/schema.sql, backend/procedures_and_triggers.sql, ERD diagram, and report docs, with) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 88.5 Td (all teammates as collaborators.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10 Tf 52 72.5 Td (-) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 72.5 Td (Cloud Hosting: Supabase hosts the PostgreSQL database and Render hosts the single-service) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 7 of 8) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 153 >>
+stream
+BT 0.12 0.16 0.23 rg /F1 10 Tf 64 788.0 Td (FastAPI + Flask app via python start.py.) Tj ET
+BT 0.45 0.50 0.58 rg /F1 8.5 Tf 500 26 Td (Page 8 of 8) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 20 0 R >>
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000163 00000 n 
+0000000233 00000 n 
+0000000308 00000 n 
+0000000376 00000 n 
+0000002409 00000 n 
+0000002555 00000 n 
+0000008673 00000 n 
+0000008819 00000 n 
+0000014719 00000 n 
+0000014867 00000 n 
+0000021149 00000 n 
+0000021297 00000 n 
+0000027159 00000 n 
+0000027307 00000 n 
+0000033200 00000 n 
+0000033348 00000 n 
+0000038594 00000 n 
+0000038742 00000 n 
+0000038947 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+39095
+%%EOF

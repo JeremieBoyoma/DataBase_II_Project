@@ -1,25 +1,70 @@
 {% extends "base.html" %}
 {% block title %}Reports{% endblock %}
 {% block content %}
-<header class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Reports</h1><p class="text-secondary mb-0">Track ticket sales, revenue, and the lineup.</p></div></header>
+<header class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Reports</h1><p class="text-secondary mb-0">Track ticket sales, averages, top-performing concerts, artist reach, and trigger audit logs.</p></div></header>
+
 <section class="row g-3 summary-row mb-4">
-  <div class="col-12 col-md-6"><div class="summary-card"><span>Tickets sold</span><strong>{{ total_tickets }}</strong><small>across all concerts</small></div></div>
-  <div class="col-12 col-md-6"><div class="summary-card"><span>Total revenue</span><strong>{{ '%.2f'|format(revenus_totaux) }} €</strong><small>from ticket sales</small></div></div>
+  <div class="col-12 col-md-4"><div class="summary-card"><span>Tickets sold</span><strong>{{ total_tickets }}</strong><small>across all concerts</small></div></div>
+  <div class="col-12 col-md-4"><div class="summary-card"><span>Total revenue</span><strong>{{ '%.2f'|format(revenus_totaux) }} €</strong><small>from ticket sales</small></div></div>
+  <div class="col-12 col-md-4"><div class="summary-card"><span>Average ticket price</span><strong>{{ '%.2f'|format(prix_moyen) }} €</strong><small>SQL AVG across tickets</small></div></div>
 </section>
+
 <section class="card table-card mb-4"><div class="card-header"><h2 class="h5 mb-0">Summary by concert</h2></div>
   <div class="table-responsive"><table class="table align-middle mb-0">
-    <thead><tr><th>Concert</th><th>Festival</th><th>Date</th><th>Tickets sold</th><th>Revenue</th></tr></thead>
+    <thead><tr><th>Concert</th><th>Festival</th><th>Date</th><th>Tickets sold</th><th>Avg price</th><th>Revenue</th></tr></thead>
     <tbody>{% for ligne in rapport_concerts %}
-      <tr><td class="fw-semibold">{{ ligne.concert.titre }}</td><td>{{ ligne.festival }}</td><td>{{ ligne.concert.date }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
-    {% else %}<tr><td class="empty-state" colspan="5">No concerts to display.</td></tr>{% endfor %}</tbody>
+      <tr><td class="fw-semibold">{{ ligne.concert.titre }}</td><td>{{ ligne.festival }}</td><td>{{ ligne.concert.date }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.prix_moyen) }} €</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
+    {% else %}<tr><td class="empty-state" colspan="6">No concerts to display.</td></tr>{% endfor %}</tbody>
   </table></div>
 </section>
-<section class="card table-card"><div class="card-header"><h2 class="h5 mb-0">Summary by festival</h2></div>
+
+<section class="card table-card mb-4"><div class="card-header"><h2 class="h5 mb-0">Summary by festival</h2></div>
   <div class="table-responsive"><table class="table align-middle mb-0">
     <thead><tr><th>Festival</th><th>Location</th><th>Scheduled concerts</th><th>Tickets sold</th><th>Revenue</th></tr></thead>
     <tbody>{% for ligne in rapport_festivals %}
       <tr><td class="fw-semibold">{{ ligne.festival.nom }}</td><td>{{ ligne.festival.lieu }}</td><td>{{ ligne.nombre_concerts }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
     {% else %}<tr><td class="empty-state" colspan="5">No festivals to display.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="row g-4 mb-4">
+  <div class="col-12 col-lg-6">
+    <div class="card table-card h-100"><div class="card-header"><h2 class="h5 mb-0">Sales by ticket type</h2></div>
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Ticket type</th><th>Sold</th><th>Avg price</th><th>Revenue</th></tr></thead>
+        <tbody>{% for ligne in rapport_types_tickets %}
+          <tr><td class="fw-semibold">{{ ligne.ticket_type }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.prix_moyen) }} €</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
+        {% else %}<tr><td class="empty-state" colspan="4">No ticket sales yet.</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card table-card h-100"><div class="card-header"><h2 class="h5 mb-0">Above-average ticket sales by concert</h2></div>
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Concert</th><th>Festival</th><th>Tickets</th><th>Revenue</th></tr></thead>
+        <tbody>{% for ligne in concerts_au_dessus_moyenne %}
+          <tr><td class="fw-semibold">{{ ligne.concert_name }}</td><td>{{ ligne.festival }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
+        {% else %}<tr><td class="empty-state" colspan="4">No tickets priced above average yet.</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="card table-card mb-4"><div class="card-header"><h2 class="h5 mb-0">Artist lineup &amp; revenue summary</h2></div>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>Artist</th><th>Genre</th><th>Country</th><th>Concerts</th><th>Tickets sold</th><th>Revenue</th></tr></thead>
+    <tbody>{% for ligne in rapport_artistes %}
+      <tr><td class="fw-semibold">{{ ligne.artist_name }}</td><td>{{ ligne.genre }}</td><td>{{ ligne.country }}</td><td>{{ ligne.nombre_concerts }}</td><td>{{ ligne.nombre_tickets }}</td><td>{{ '%.2f'|format(ligne.revenus) }} €</td></tr>
+    {% else %}<tr><td class="empty-state" colspan="6">No artists to display.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="card table-card"><div class="card-header"><h2 class="h5 mb-0">Recent ticket audit log (Trigger)</h2></div>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>Action</th><th>Ticket ID</th><th>Concert ID</th><th>Customer</th><th>Price</th><th>Timestamp</th></tr></thead>
+    <tbody>{% for log in audit_logs %}
+      <tr><td class="fw-semibold">{{ log.action }}</td><td>#{{ log.ticket_id }}</td><td>#{{ log.concert_id }}</td><td>{{ log.customer_name }}</td><td>{{ '%.2f'|format(log.price) }} €</td><td>{{ log.changed_at }}</td></tr>
+    {% else %}<tr><td class="empty-state" colspan="6">No ticket changes logged yet. Sell or delete a ticket to trigger an audit entry.</td></tr>{% endfor %}</tbody>
   </table></div>
 </section>
 {% endblock %}

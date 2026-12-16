@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMPE344 Term Project Report — Stage &amp; Sounds</title>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --accent: #0f4c81;
+      --border: #cbd5e1;
+      --bg-soft: #f8fafc;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 28px;
+      background: #ffffff;
+    }
+    h1, h2, h3 { color: var(--accent); margin-top: 1.5em; margin-bottom: 0.5em; }
+    h1 { font-size: 26px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+    h2 { font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    h3 { font-size: 16px; color: #0f172a; }
+    p, li { font-size: 14px; }
+    .cover {
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 42px 36px;
+      text-align: center;
+      background: var(--bg-soft);
+      margin-bottom: 36px;
+      page-break-after: always;
+    }
+    .cover .uni { font-size: 22px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+    .cover .course { font-size: 17px; font-weight: 600; margin-top: 8px; }
+    .cover .title { font-size: 28px; font-weight: 800; margin: 28px 0 10px; color: #0f172a; }
+    .cover .subtitle { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+    .meta-table {
+      width: 100%;
+      max-width: 640px;
+      margin: 20px auto 0;
+      border-collapse: collapse;
+      text-align: left;
+      background: #ffffff;
+    }
+    .meta-table th, .meta-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+    .meta-table th { background: #e2e8f0; width: 34%; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th { background: #e2e8f0; font-weight: 600; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .screenshot-box {
+      border: 2px dashed #64748b;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 22px 18px;
+      margin: 14px 0 22px;
+      text-align: center;
+      color: #475569;
+      font-size: 13.5px;
+      page-break-inside: avoid;
+    }
+    .screenshot-box strong { display: block; color: #0f172a; margin-bottom: 4px; }
+    .erd-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+      margin: 12px 0 18px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .page-break { page-break-before: always; }
+    @media print {
+      body { padding: 0; max-width: 100%; }
+      .no-print { display: none; }
+      pre, table, .screenshot-box { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="note no-print">
+    <strong>How to finish &amp; export this report:</strong>
+    1) Replace the yellow/bracketed placeholders (group member names, student numbers, GitHub &amp; Render links).
+    2) Add your real screenshots inside each dashed box (or paste them after opening this file in Microsoft Word).
+    3) Press <strong>Ctrl + P</strong> (or Cmd + P) and choose <strong>Save as PDF</strong>.
+  </div>
+
+  <!-- COVER PAGE -->
+  <section class="cover">
+    <div class="uni">CYPRUS INTERNATIONAL UNIVERSITY</div>
+    <div class="course">CMPE344 — Database Management Systems and Programming II</div>
+    <div class="title">Stage &amp; Sounds (musicfestivaldb)</div>
+    <div class="subtitle">Music Festival &amp; Concert Management System — Term Project Report</div>
+
+    <table class="meta-table">
+      <tr><th>Instructor</th><td>Prof. Dr. Melike Şah Direkoğlu</td></tr>
+      <tr><th>Submission Date</th><td>20 December 2026</td></tr>
+      <tr><th>Group Members (Name &amp; Student ID)</th><td>
+        1. [Student Name 1] — [Student Number 1]<br />
+        2. [Student Name 2] — [Student Number 2]<br />
+        3. [Add / remove rows as needed]
+      </td></tr>
+      <tr><th>GitHub Repository (Public)</th><td>[Paste your public GitHub URL here]</td></tr>
+      <tr><th>Live Deployed Web App (Render)</th><td>[Paste your live Render URL here]</td></tr>
+      <tr><th>Cloud Database</th><td>Supabase (PostgreSQL)</td></tr>
+    </table>
+  </section>
+
+  <!-- 1. INTRODUCTION -->
+  <h1>1. Introduction</h1>
+  <p>
+    <strong>Stage &amp; Sounds</strong> (<code>musicfestivaldb</code>) is a full-stack database management web application designed for organizing and operating music festivals, concert schedules, artist lineups, ticket sales, user access control, and management revenue analytics. The system eliminates manual spreadsheet tracking by enforcing data integrity directly inside a cloud-hosted <strong>PostgreSQL database on Supabase</strong> and exposing all operations through an intuitive web interface deployed on <strong>Render</strong>.
+  </p>
+
+  <h3>1.1 System Scope &amp; Business Assumptions</h3>
+  <ul>
+    <li><strong>Festival &amp; Concert Scheduling:</strong> A festival spans a start date and end date (<code>end_date &gt;= start_date</code>). Every concert belongs to exactly one festival and must take place within that festival's date window.</li>
+    <li><strong>Artist Lineups (Many-to-Many):</strong> One artist can perform at multiple concerts and one concert can host multiple artists, connected through the <code>concert_artists</code> junction table.</li>
+    <li><strong>Ticketing Rules &amp; Auditability:</strong> Ticket prices must be strictly positive (<code>price &gt; 0</code>), ticket categories are restricted to <code>Regular</code>, <code>VIP</code>, <code>Student</code>, and <code>Standard</code>, and every ticket sale or deletion is automatically recorded in <code>ticket_audit_log</code> by a database trigger.</li>
+    <li><strong>Role-Based Access Control (4 User Groups):</strong>
+      <ul>
+        <li><strong>Admin:</strong> Full access to festivals, concerts, artists, tickets, management reports, and user/role administration.</li>
+        <li><strong>Event Manager:</strong> Manages festivals, concerts, and artists, and views management reports.</li>
+        <li><strong>Ticket Officer:</strong> Views concerts and manages ticket sales and cancellations.</li>
+        <li><strong>Customer:</strong> Browses festivals and concerts, purchases tickets, and views only their own bookings.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>1.2 Software Architecture</h3>
+  <p>
+    The application separates presentation, API validation, and SQL execution across three layers deployed together via <code>start.py</code>:
+    <strong>HTML/Jinja2 Templates</strong> (<code>templates/</code>) &rarr; <strong>Flask Frontend</strong> (<code>app.py</code>) &rarr; <strong>HTTP/JSON Client</strong> (<code>api_client.py</code>) &rarr; <strong>FastAPI REST Backend</strong> (<code>backend/main.py</code> &amp; <code>backend/schemas.py</code>) &rarr; <strong>PostgreSQL Driver</strong> (<code>backend/database.py</code> via <code>psycopg</code>) &rarr; <strong>Supabase Cloud PostgreSQL</strong>.
+  </p>
+
+  <!-- 2. DATABASE -->
+  <h1 class="page-break">2. Database Design &amp; Implementation</h1>
+
+  <h2>2.1 Entity-Relationship Diagram (ERD)</h2>
+  <p>The database contains <strong>8 relational tables</strong> connected with primary keys, foreign keys, uniqueness constraints, and automatic audit logging:</p>
+
+  <div class="erd-wrap">
+    <svg viewBox="0 0 860 400" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-height:380px;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+        </marker>
+      </defs>
+      <!-- roles -->
+      <rect x="20" y="25" width="170" height="82" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="20" y="25" width="170" height="24" rx="6" fill="#0f4c81"/>
+      <text x="105" y="42" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">roles</text>
+      <text x="30" y="64" fill="#1e293b" font-size="11">PK role_id (IDENTITY)</text>
+      <text x="30" y="82" fill="#1e293b" font-size="11">role_name (UNIQUE, NOT NULL)</text>
+
+      <!-- users -->
+      <rect x="20" y="155" width="170" height="135" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="20" y="155" width="170" height="24" rx="6" fill="#0f4c81"/>
+      <text x="105" y="172" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">users</text>
+      <text x="30" y="194" fill="#1e293b" font-size="11">PK user_id (IDENTITY)</text>
+      <text x="30" y="212" fill="#1e293b" font-size="11">username (UNIQUE, NOT NULL)</text>
+      <text x="30" y="229" fill="#1e293b" font-size="11">password (NOT NULL)</text>
+      <text x="30" y="246" fill="#1e293b" font-size="11">full_name, email</text>
+      <text x="30" y="264" fill="#0f4c81" font-size="11" font-weight="bold">FK role_id -&gt; roles</text>
+
+      <!-- festivals -->
+      <rect x="250" y="25" width="180" height="115" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="250" y="25" width="180" height="24" rx="6" fill="#0f4c81"/>
+      <text x="340" y="42" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">festivals</text>
+      <text x="260" y="64" fill="#1e293b" font-size="11">PK festival_id (IDENTITY)</text>
+      <text x="260" y="82" fill="#1e293b" font-size="11">festival_name (NOT NULL)</text>
+      <text x="260" y="99" fill="#1e293b" font-size="11">location</text>
+      <text x="260" y="116" fill="#1e293b" font-size="11">start_date, end_date</text>
+
+      <!-- concerts -->
+      <rect x="250" y="185" width="180" height="120" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="250" y="185" width="180" height="24" rx="6" fill="#0f4c81"/>
+      <text x="340" y="202" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">concerts</text>
+      <text x="260" y="224" fill="#1e293b" font-size="11">PK concert_id (IDENTITY)</text>
+      <text x="260" y="241" fill="#0f4c81" font-size="11" font-weight="bold">FK festival_id -&gt; festivals</text>
+      <text x="260" y="258" fill="#1e293b" font-size="11">concert_name</text>
+      <text x="260" y="275" fill="#1e293b" font-size="11">concert_date (TIMESTAMP)</text>
+      <text x="260" y="292" fill="#1e293b" font-size="11">venue</text>
+
+      <!-- concert_artists -->
+      <rect x="490" y="25" width="185" height="115" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="490" y="25" width="185" height="24" rx="6" fill="#0f4c81"/>
+      <text x="582" y="42" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">concert_artists (M:N)</text>
+      <text x="500" y="64" fill="#1e293b" font-size="11">PK concert_artist_id</text>
+      <text x="500" y="82" fill="#0f4c81" font-size="11" font-weight="bold">FK concert_id -&gt; concerts</text>
+      <text x="500" y="99" fill="#0f4c81" font-size="11" font-weight="bold">FK artist_id -&gt; artists</text>
+      <text x="500" y="116" fill="#1e293b" font-size="11">performance_time</text>
+
+      <!-- artists -->
+      <rect x="705" y="25" width="135" height="105" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="705" y="25" width="135" height="24" rx="6" fill="#0f4c81"/>
+      <text x="772" y="42" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">artists</text>
+      <text x="715" y="64" fill="#1e293b" font-size="11">PK artist_id</text>
+      <text x="715" y="82" fill="#1e293b" font-size="11">artist_name</text>
+      <text x="715" y="99" fill="#1e293b" font-size="11">genre</text>
+      <text x="715" y="116" fill="#1e293b" font-size="11">country</text>
+
+      <!-- tickets -->
+      <rect x="490" y="185" width="185" height="132" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+      <rect x="490" y="185" width="185" height="24" rx="6" fill="#0f4c81"/>
+      <text x="582" y="202" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">tickets</text>
+      <text x="500" y="224" fill="#1e293b" font-size="11">PK ticket_id (IDENTITY)</text>
+      <text x="500" y="241" fill="#0f4c81" font-size="11" font-weight="bold">FK concert_id -&gt; concerts</text>
+      <text x="500" y="258" fill="#1e293b" font-size="11">customer_name</text>
+      <text x="500" y="275" fill="#1e293b" font-size="11">ticket_type, price</text>
+      <text x="500" y="292" fill="#1e293b" font-size="11">purchase_date</text>
+
+      <!-- ticket_audit_log -->
+      <rect x="490" y="335" width="350" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="500" y="356" fill="#1e3a8a" font-size="12" font-weight="bold">ticket_audit_log (Auto-filled by Trigger)</text>
+      <text x="500" y="375" fill="#1e293b" font-size="11">PK audit_id | ticket_id | concert_id | customer_name | action | price | changed_at</text>
+
+      <!-- Lines -->
+      <line x1="105" y1="155" x2="105" y2="107" stroke="#0f4c81" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="340" y1="185" x2="340" y2="140" stroke="#0f4c81" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="490" y1="82" x2="430" y2="215" stroke="#0f4c81" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="675" y1="82" x2="705" y2="82" stroke="#0f4c81" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="490" y1="245" x2="430" y2="245" stroke="#0f4c81" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="582" y1="317" x2="582" y2="335" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    </svg>
+    <div style="font-size:12px; color:#475569;">Figure 1: Entity-Relationship &amp; Relational Schema Diagram for <code>musicfestivaldb</code> (8 tables).</div>
+  </div>
+
+  <h2>2.2 Relational Model Summary (Keys, Constraints &amp; Defaults)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Table</th><th>Primary Key</th><th>Foreign Keys</th><th>Constraints &amp; Default Values</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>roles</code></td><td><code>role_id</code></td><td>—</td><td><code>GENERATED ALWAYS AS IDENTITY</code>, <code>role_name VARCHAR(50) UNIQUE NOT NULL</code></td></tr>
+      <tr><td><code>users</code></td><td><code>user_id</code></td><td><code>role_id &rarr; roles(role_id)</code></td><td><code>username VARCHAR(50) UNIQUE NOT NULL</code>, <code>password VARCHAR(255) NOT NULL</code></td></tr>
+      <tr><td><code>festivals</code></td><td><code>festival_id</code></td><td>—</td><td><code>festival_name VARCHAR(100) NOT NULL</code>; trigger checks <code>end_date &gt;= start_date</code></td></tr>
+      <tr><td><code>concerts</code></td><td><code>concert_id</code></td><td><code>festival_id &rarr; festivals(festival_id)</code></td><td>Trigger checks <code>concert_date</code> is within festival dates</td></tr>
+      <tr><td><code>artists</code></td><td><code>artist_id</code></td><td>—</td><td><code>GENERATED ALWAYS AS IDENTITY</code></td></tr>
+      <tr><td><code>concert_artists</code></td><td><code>concert_artist_id</code></td><td><code>concert_id &rarr; concerts</code>, <code>artist_id &rarr; artists</code></td><td>Resolves M:N relationship between concerts and artists</td></tr>
+      <tr><td><code>tickets</code></td><td><code>ticket_id</code></td><td><code>concert_id &rarr; concerts(concert_id)</code></td><td><code>price NUMERIC(10,2) &gt; 0</code>; <code>purchase_date</code> defaults to <code>CURRENT_DATE</code> via trigger</td></tr>
+      <tr><td><code>ticket_audit_log</code></td><td><code>audit_id</code></td><td>—</td><td><code>action NOT NULL</code>, <code>changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Data Definition Language (DDL)</h2>
+  <pre>-- From backend/schema.sql &amp; backend/procedures_and_triggers.sql
+CREATE TABLE IF NOT EXISTS roles (
+    role_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS users (
+    user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100),
+    email VARCHAR(100),
+    role_id INTEGER,
+    CONSTRAINT fk_users_role FOREIGN KEY (role_id) REFERENCES roles(role_id)
+);
+
+CREATE TABLE IF NOT EXISTS festivals (
+    festival_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    festival_name VARCHAR(100) NOT NULL,
+    location VARCHAR(100),
+    start_date DATE,
+    end_date DATE
+);
+
+CREATE TABLE IF NOT EXISTS concerts (
+    concert_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    festival_id INTEGER,
+    concert_name VARCHAR(100),
+    concert_date TIMESTAMP,
+    venue VARCHAR(100),
+    CONSTRAINT fk_concerts_festival FOREIGN KEY (festival_id) REFERENCES festivals(festival_id)
+);
+
+CREATE TABLE IF NOT EXISTS artists (
+    artist_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    artist_name VARCHAR(100),
+    genre VARCHAR(50),
+    country VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS concert_artists (
+    concert_artist_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    concert_id INTEGER,
+    artist_id INTEGER,
+    performance_time TIMESTAMP,
+    CONSTRAINT fk_concertartists_concert FOREIGN KEY (concert_id) REFERENCES concerts(concert_id),
+    CONSTRAINT fk_concertartists_artist FOREIGN KEY (artist_id) REFERENCES artists(artist_id)
+);
+
+CREATE TABLE IF NOT EXISTS tickets (
+    ticket_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    concert_id INTEGER,
+    customer_name VARCHAR(100),
+    ticket_type VARCHAR(50),
+    price NUMERIC(10,2),
+    purchase_date DATE,
+    CONSTRAINT fk_tickets_concert FOREIGN KEY (concert_id) REFERENCES concerts(concert_id)
+);
+
+CREATE TABLE IF NOT EXISTS ticket_audit_log (
+    audit_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    ticket_id INTEGER,
+    concert_id INTEGER,
+    customer_name VARCHAR(100),
+    action VARCHAR(20) NOT NULL,
+    price NUMERIC(10, 2),
+    changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);</pre>
+
+  <h2>2.4 Data Manipulation Language (DML)</h2>
+  <p>Initial seed records are inserted in <code>backend/schema.sql</code> (4 roles, 11 users, 5 festivals, 6 concerts, 5 artists, 6 concert_artists links, and 9 tickets). Application CRUD operations execute parameterized SQL statements in <code>backend/database.py</code>:</p>
+  <pre>-- Example INSERT (Festivals)
+INSERT INTO festivals (festival_name, location, start_date, end_date)
+VALUES (%s, %s, %s, %s)
+RETURNING festival_id, festival_name, location, start_date, end_date;
+
+-- Example UPDATE (Artists)
+UPDATE artists
+SET artist_name = %s, genre = %s, country = %s
+WHERE artist_id = %s
+RETURNING artist_id, artist_name, genre, country;
+
+-- Example DELETE (Tickets)
+DELETE FROM tickets WHERE ticket_id = %s RETURNING ticket_id;</pre>
+
+  <div class="screenshot-box">
+    <strong>[SCREENSHOT 1 — Supabase Table Editor]</strong>
+    Insert a screenshot from Supabase showing your populated tables (<code>users</code>, <code>festivals</code>, <code>concerts</code>, <code>tickets</code>).
+  </div>
+
+  <h2>2.5 Statistical SQL Queries &amp; Outputs (7 Queries)</h2>
+  <p>All 7 statistical queries are executed live from the backend in <code>get_reports()</code> (<code>backend/database.py</code>) and rendered in <code>templates/reports.html</code>:</p>
+
+  <h3>Query 1: Overall Ticket KPIs (COUNT, SUM, AVG)</h3>
+  <pre>SELECT COUNT(*)::int AS total_tickets,
+       COALESCE(SUM(price), 0)::float AS revenus_totaux,
+       COALESCE(AVG(price), 0)::float AS prix_moyen
+FROM tickets;</pre>
+  <p><strong>Sample Output (Seed Data):</strong> <code>total_tickets = 9</code> | <code>revenus_totaux = 985.00 €</code> | <code>prix_moyen = 109.44 €</code></p>
+
+  <h3>Query 2: Sales, Revenue &amp; Average Price by Concert (LEFT JOIN, GROUP BY, ORDER BY)</h3>
+  <pre>SELECT c.concert_id, c.concert_name,
+       COALESCE(f.festival_name, 'Festival deleted') AS festival,
+       COUNT(t.ticket_id)::int AS nombre_tickets,
+       COALESCE(SUM(t.price), 0)::float AS revenus,
+       COALESCE(AVG(t.price), 0)::float AS prix_moyen
+FROM concerts c
+LEFT JOIN festivals f ON c.festival_id = f.festival_id
+LEFT JOIN tickets t ON c.concert_id = t.concert_id
+GROUP BY c.concert_id, f.festival_name
+ORDER BY revenus DESC, c.concert_id;</pre>
+
+  <h3>Query 3: Festival Revenue Summary (LEFT JOIN, COUNT DISTINCT, Stored Function)</h3>
+  <pre>SELECT f.festival_id, f.festival_name, f.location,
+       COUNT(DISTINCT c.concert_id)::int AS nombre_concerts,
+       COUNT(t.ticket_id)::int AS nombre_tickets,
+       get_festival_revenue(f.festival_id)::float AS revenus
+FROM festivals f
+LEFT JOIN concerts c ON f.festival_id = c.festival_id
+LEFT JOIN tickets t ON c.concert_id = t.concert_id
+GROUP BY f.festival_id
+ORDER BY revenus DESC, f.festival_id;</pre>
+
+  <h3>Query 4: Breakdown by Ticket Type (COUNT, SUM, AVG, GROUP BY)</h3>
+  <pre>SELECT ticket_type,
+       COUNT(*)::int AS nombre_tickets,
+       COALESCE(SUM(price), 0)::float AS revenus,
+       COALESCE(AVG(price), 0)::float AS prix_moyen
+FROM tickets
+GROUP BY ticket_type
+ORDER BY revenus DESC, ticket_type;</pre>
+  <p><strong>Sample Output:</strong> <code>Regular</code>: 6 tickets, 505.00 € (avg 84.17 €) | <code>VIP</code>: 3 tickets, 480.00 € (avg 160.00 €)</p>
+
+  <h3>Query 5: Above-Average Ticket Sales by Concert (Subquery + JOIN + GROUP BY)</h3>
+  <pre>SELECT c.concert_name,
+       COALESCE(f.festival_name, 'Festival deleted') AS festival,
+       COUNT(t.ticket_id)::int AS nombre_tickets,
+       COALESCE(SUM(t.price), 0)::float AS revenus
+FROM tickets t
+JOIN concerts c ON t.concert_id = c.concert_id
+LEFT JOIN festivals f ON c.festival_id = f.festival_id
+WHERE t.price &gt; (SELECT AVG(price) FROM tickets)
+GROUP BY c.concert_id, c.concert_name, f.festival_name
+ORDER BY revenus DESC, c.concert_id;</pre>
+
+  <h3>Query 6: Artist Lineup &amp; Revenue Summary (4-Table LEFT JOIN + COUNT DISTINCT)</h3>
+  <pre>SELECT a.artist_name, a.genre, a.country,
+       COUNT(DISTINCT ca.concert_id)::int AS nombre_concerts,
+       COUNT(t.ticket_id)::int AS nombre_tickets,
+       COALESCE(SUM(t.price), 0)::float AS revenus
+FROM artists a
+LEFT JOIN concert_artists ca ON a.artist_id = ca.artist_id
+LEFT JOIN concerts c ON ca.concert_id = c.concert_id
+LEFT JOIN tickets t ON c.concert_id = t.concert_id
+GROUP BY a.artist_id, a.artist_name, a.genre, a.country
+ORDER BY nombre_concerts DESC, revenus DESC, a.artist_name;</pre>
+
+  <h3>Query 7: Recent Ticket Audit Log (Trigger History)</h3>
+  <pre>SELECT audit_id, ticket_id, concert_id, customer_name,
+       action, price::float AS price, changed_at
+FROM ticket_audit_log
+ORDER BY audit_id DESC
+LIMIT 20;</pre>
+
+  <div class="screenshot-box">
+    <strong>[SCREENSHOT 2 — Statistical Queries Output]</strong>
+    Insert screenshots from Supabase SQL Editor and/or the app's Reports page (<code>/rapports</code>) showing the query results.
+  </div>
+
+  <h2>2.6 PL/pgSQL Triggers, Stored Procedures &amp; Functions (8 Blocks)</h2>
+  <p>Defined in <code>backend/procedures_and_triggers.sql</code> and executed by PostgreSQL and <code>backend/database.py</code>:</p>
+
+  <pre>-- 1. Trigger: Validate festival dates (BEFORE INSERT OR UPDATE ON festivals)
+CREATE OR REPLACE FUNCTION fn_check_festival_dates()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.end_date &lt; NEW.start_date THEN
+        RAISE EXCEPTION 'End date (%) cannot be before start date (%).', NEW.end_date, NEW.start_date;
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF EXISTS (
+            SELECT 1 FROM concerts
+            WHERE festival_id = NEW.festival_id
+              AND (concert_date::date &lt; NEW.start_date OR concert_date::date &gt; NEW.end_date)
+        ) THEN
+            RAISE EXCEPTION 'Festival dates must include all of its scheduled concerts.';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_check_festival_dates
+BEFORE INSERT OR UPDATE ON festivals
+FOR EACH ROW EXECUTE FUNCTION fn_check_festival_dates();
+
+-- 2. Trigger: Validate concert falls inside festival dates
+CREATE OR REPLACE FUNCTION fn_check_concert_dates()
+RETURNS TRIGGER AS $$
+DECLARE v_start DATE; v_end DATE;
+BEGIN
+    SELECT start_date, end_date INTO v_start, v_end
+    FROM festivals WHERE festival_id = NEW.festival_id;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Festival ID % does not exist.', NEW.festival_id;
+    END IF;
+    IF NEW.concert_date::date &lt; v_start OR NEW.concert_date::date &gt; v_end THEN
+        RAISE EXCEPTION 'Concert date (%) must fall between % and %.', NEW.concert_date::date, v_start, v_end;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_check_concert_dates
+BEFORE INSERT OR UPDATE ON concerts
+FOR EACH ROW EXECUTE FUNCTION fn_check_concert_dates();
+
+-- 3. Trigger: Validate ticket price/type &amp; default purchase_date
+CREATE OR REPLACE FUNCTION fn_validate_ticket()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.price IS NULL OR NEW.price &lt;= 0 THEN
+        RAISE EXCEPTION 'Ticket price must be greater than zero.';
+    END IF;
+    IF NEW.ticket_type NOT IN ('Regular', 'VIP', 'Student', 'Standard') THEN
+        RAISE EXCEPTION 'Invalid ticket type: %.', NEW.ticket_type;
+    END IF;
+    IF NEW.purchase_date IS NULL THEN
+        NEW.purchase_date := CURRENT_DATE;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_validate_ticket
+BEFORE INSERT OR UPDATE ON tickets
+FOR EACH ROW EXECUTE FUNCTION fn_validate_ticket();
+
+-- 4. Trigger: Audit ticket sales &amp; deletions into ticket_audit_log
+CREATE OR REPLACE FUNCTION fn_audit_ticket_changes()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO ticket_audit_log (ticket_id, concert_id, customer_name, action, price)
+        VALUES (NEW.ticket_id, NEW.concert_id, NEW.customer_name, 'SOLD', NEW.price);
+        RETURN NEW;
+    ELSIF TG_OP = 'DELETE' THEN
+        INSERT INTO ticket_audit_log (ticket_id, concert_id, customer_name, action, price)
+        VALUES (OLD.ticket_id, OLD.concert_id, OLD.customer_name, 'DELETED', OLD.price);
+        RETURN OLD;
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_audit_ticket_changes
+AFTER INSERT OR DELETE ON tickets
+FOR EACH ROW EXECUTE FUNCTION fn_audit_ticket_changes();
+
+-- 5 &amp; 6. Stored Procedures: Safe Cascade Deletions
+CREATE OR REPLACE PROCEDURE delete_festival_cascade(p_festival_id INTEGER)
+LANGUAGE plpgsql AS $$
+BEGIN
+    DELETE FROM tickets WHERE concert_id IN (SELECT concert_id FROM concerts WHERE festival_id = p_festival_id);
+    DELETE FROM concert_artists WHERE concert_id IN (SELECT concert_id FROM concerts WHERE festival_id = p_festival_id);
+    DELETE FROM concerts WHERE festival_id = p_festival_id;
+    DELETE FROM festivals WHERE festival_id = p_festival_id;
+END;
+$$;
+
+CREATE OR REPLACE PROCEDURE delete_concert_cascade(p_concert_id INTEGER)
+LANGUAGE plpgsql AS $$
+BEGIN
+    DELETE FROM tickets WHERE concert_id = p_concert_id;
+    DELETE FROM concert_artists WHERE concert_id = p_concert_id;
+    DELETE FROM concerts WHERE concert_id = p_concert_id;
+END;
+$$;
+
+-- 7 &amp; 8. Stored Functions: sell_ticket() &amp; get_festival_revenue()
+CREATE OR REPLACE FUNCTION sell_ticket(
+    p_concert_id INTEGER, p_customer_name VARCHAR,
+    p_ticket_type VARCHAR, p_price NUMERIC,
+    p_purchase_date DATE DEFAULT CURRENT_DATE
+) RETURNS INTEGER LANGUAGE plpgsql AS $$
+DECLARE v_ticket_id INTEGER;
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM concerts WHERE concert_id = p_concert_id) THEN
+        RAISE EXCEPTION 'Concert ID % does not exist.', p_concert_id;
+    END IF;
+    INSERT INTO tickets (concert_id, customer_name, ticket_type, price, purchase_date)
+    VALUES (p_concert_id, p_customer_name, p_ticket_type, p_price, p_purchase_date)
+    RETURNING ticket_id INTO v_ticket_id;
+    RETURN v_ticket_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION get_festival_revenue(p_festival_id INTEGER)
+RETURNS NUMERIC(10, 2) LANGUAGE sql AS $$
+    SELECT COALESCE(SUM(t.price), 0.00)::NUMERIC(10, 2)
+    FROM concerts c JOIN tickets t ON c.concert_id = t.concert_id
+    WHERE c.festival_id = p_festival_id;
+$$;</pre>
+
+  <div class="screenshot-box">
+    <strong>[SCREENSHOT 3 — PL/pgSQL Execution Outputs]</strong>
+    Insert Supabase SQL Editor screenshots showing <code>SELECT sell_ticket(...)</code>, <code>SELECT get_festival_revenue(1)</code>, and rows in <code>ticket_audit_log</code>.
+  </div>
+
+  <!-- 3. SOFTWARE -->
+  <h1 class="page-break">3. Software Implementation &amp; Connection Code</h1>
+
+  <h2>3.1 Database Connection &amp; Frontend-Backend Link</h2>
+  <pre>-- backend/database.py (PostgreSQL Connection to Supabase)
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+def _get_connection():
+    kwargs = {"row_factory": dict_row, "prepare_threshold": None}
+    if "supabase" in DATABASE_URL and "sslmode=" not in DATABASE_URL:
+        kwargs["sslmode"] = "require"
+    return psycopg.connect(DATABASE_URL, **kwargs)</pre>
+
+  <pre>-- api_client.py (HTTP/JSON Bridge from Flask to FastAPI)
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").strip().rstrip("/")
+
+def _request(method, path, **kwargs):
+    url = f"{API_BASE_URL}{path}"
+    response = requests.request(method, url, timeout=REQUEST_TIMEOUT, **kwargs)
+    if response.status_code == 404:
+        return None
+    if response.status_code &gt;= 400:
+        raise ApiError(response.json().get("detail", "Backend error"), status_code=response.status_code)
+    return response.json()</pre>
+
+  <div class="screenshot-box">
+    <strong>[SCREENSHOT 4 — Development Environment]</strong>
+    Insert screenshots of your VS Code project structure and Render deployment dashboard.
+  </div>
+
+  <h2>3.2 Application Screens &amp; Explanations</h2>
+  <p>Attach screenshots of each working screen from your live Render deployment (or local server) below:</p>
+
+  <div class="screenshot-box"><strong>[SCREENSHOT 5 — Login Screen (templates/login.html)]</strong>Authenticates users against the <code>users</code> &amp; <code>roles</code> tables via <code>POST /auth/login</code>.</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 6 — Role-Based Dashboard (templates/dashboard.html)]</strong>Displays role-specific module cards and live counts based on the user's role.</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 7 — Festivals Management (templates/festivals.html)]</strong>Supports creating, editing, and cascade-deleting festivals (<code>CALL delete_festival_cascade</code>).</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 8 — Concerts &amp; Lineup (templates/concerts.html)]</strong>Manages concerts and many-to-many artist lineups in <code>concert_artists</code>.</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 9 — Artists Management (templates/artists.html)]</strong>Inserts, updates, and deletes artists in the <code>artists</code> table.</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 10 — Tickets Page (templates/tickets.html)]</strong>Records ticket sales using <code>sell_ticket()</code> and triggers audit logging.</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 11 — Users &amp; Roles (templates/users.html)]</strong>Admin-only interface to create/edit users and assign roles.</div>
+  <div class="screenshot-box"><strong>[SCREENSHOT 12 — Reports &amp; Audit Log (templates/reports.html)]</strong>Displays all 7 SQL statistical reports and the live trigger <code>ticket_audit_log</code>.</div>
+
+  <!-- 4. GITHUB & DEPLOYMENT -->
+  <h1>4. GitHub Repository &amp; Cloud Deployment</h1>
+  <ul>
+    <li><strong>Public GitHub Repository:</strong> <code>[Paste your public GitHub URL here]</code> — contains all Flask/FastAPI source code, <code>backend/schema.sql</code>, <code>backend/procedures_and_triggers.sql</code>, ERD, and documentation with all team members added as collaborators.</li>
+    <li><strong>Cloud Database (Supabase):</strong> Hosts all 8 tables, seed data, triggers, stored procedures, and functions.</li>
+    <li><strong>Cloud Web Hosting (Render):</strong> Runs both FastAPI and Flask together via <code>python start.py</code> connected to Supabase via <code>DATABASE_URL</code>.</li>
+  </ul>
+
+</body>
+</html>

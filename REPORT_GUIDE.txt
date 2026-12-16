@@ -1,0 +1,282 @@
+STAGE & SOUNDS (musicfestivaldb)
+CMPE344 Term Project — Report Writing Guide
+
+  Course        : CMPE344 (Database Management Systems & Programming II)
+  University    : Cyprus International University
+  Instructor    : Prof. Dr. Melike Sah Direkoglu
+  Report Due    : 20 December 2026
+  Presentations : 21 - 30 December 2026
+
+
+How to use this file
+  Follow the 4 sections below in order. Next to each item, you will
+  find the exact file in this project where the code or SQL lives, plus
+  which screenshots to attach.
+
+
+======================================================================
+1. COVER PAGE
+======================================================================
+
+  Include these details on page 1:
+
+    * University & Course   : Cyprus International University — CMPE344
+    * Instructor            : Prof. Dr. Melike Sah Direkoglu
+    * Project Title         : Stage & Sounds (Music Festival Management)
+    * Group Members         : Full name + student number for each member
+                              (also add names to the Moodle Google Sheet)
+    * Public GitHub Link    : https://github.com/<your-repo>
+    * Live Render App Link  : https://<your-app>.onrender.com
+
+
+======================================================================
+2. INTRODUCTION
+======================================================================
+
+  Write 1-2 short paragraphs covering:
+
+  A. What the system does
+     Stage & Sounds manages music festivals, concerts, artists, ticket
+     sales, user accounts, and revenue reports using a Supabase
+     PostgreSQL database.
+
+  B. Main business rules
+     * Every concert belongs to a festival and must take place between
+       that festival's start_date and end_date.
+     * Artists and concerts have a many-to-many relationship through
+       the concert_artists table.
+     * Ticket prices must be greater than 0, ticket types must be
+       Regular, VIP, Student, or Standard, and every ticket insert or
+       delete is logged in ticket_audit_log.
+
+  C. User roles (4 groups in the roles table)
+     * Admin           -> Full access (all modules + user management)
+     * Event Manager   -> Festivals, concerts, artists, and reports
+     * Ticket Officer  -> Concerts and ticket sales
+     * Customer        -> View festivals/concerts, buy/view own tickets
+
+  D. System architecture (how the layers connect)
+     HTML Templates (templates/)
+       -> Flask Frontend (app.py)
+       -> HTTP Client (api_client.py)
+       -> FastAPI Backend (backend/main.py + backend/schemas.py)
+       -> PostgreSQL Layer (backend/database.py)
+       -> Supabase Database
+     Both servers run together on Render via start.py.
+
+
+======================================================================
+3. DATABASE
+======================================================================
+
+  3.1  ER Diagram & Relational Model
+  ----------------------------------
+  Draw the ERD (draw.io, dbdiagram.io, or Supabase Schema Visualizer)
+  and list all 8 tables with their Primary Keys (PK), Foreign Keys (FK),
+  constraints, and default values:
+
+    Table               PK                  Foreign Keys & Rules
+    ------------------  ------------------  -------------------------------
+    roles               role_id             role_name (UNIQUE, NOT NULL)
+    users               user_id             username (UNIQUE, NOT NULL)
+                                            password (NOT NULL)
+                                            role_id -> roles.role_id
+    festivals           festival_id         festival_name (NOT NULL)
+    concerts            concert_id          festival_id -> festivals
+    artists             artist_id           artist_name, genre, country
+    concert_artists     concert_artist_id   concert_id -> concerts
+                                            artist_id -> artists
+    tickets             ticket_id           concert_id -> concerts
+                                            purchase_date default: today
+    ticket_audit_log    audit_id            action (NOT NULL)
+                                            changed_at default: timestamp
+
+  Note: All PKs use INTEGER GENERATED ALWAYS AS IDENTITY.
+
+
+  3.2  DDL (CREATE TABLE statements)
+  ----------------------------------
+  Copy from:
+    * backend/schema.sql                   (lines 1 - 80)
+    * backend/procedures_and_triggers.sql  (lines 7 - 15)
+
+
+  3.3  DML (INSERT, UPDATE, DELETE)
+  ---------------------------------
+  Copy & explain:
+    * Seed INSERT data   -> backend/schema.sql (lines 85 - 160)
+    * App INSERT/UPDATE/DELETE queries -> backend/database.py
+      (pick 1 example of each, e.g., add_festival, update_concert,
+      delete_artist)
+  Attach:
+    * Screenshots of the populated tables in Supabase Table Editor.
+
+
+  3.4  Statistical SQL Queries (7 Queries — Spec requires 5 to 7)
+  -----------------------------------------------------------------
+  All 7 queries live in get_reports() inside backend/database.py and
+  are displayed live on the Reports page (/rapports).
+
+  Tip: COALESCE(..., 0) simply replaces blank NULL values with 0, and
+  ::int / ::float simply convert results into clean numbers.
+
+  Paste each query into the report with a screenshot of its output
+  (from Supabase SQL Editor and/or the app's Reports page):
+
+    [Query 1] Overall Ticket KPIs (COUNT, SUM, AVG)
+    What it does: Counts total tickets, total sales, and average price.
+
+      SELECT COUNT(*)::int AS total_tickets,
+             COALESCE(SUM(price), 0)::float AS revenus_totaux,
+             COALESCE(AVG(price), 0)::float AS prix_moyen
+      FROM tickets;
+
+    [Query 2] Sales & Avg Price by Concert (LEFT JOIN + GROUP BY)
+    What it does: Shows tickets sold, avg price, and revenue per concert.
+
+      SELECT c.concert_id, c.concert_name,
+             COALESCE(f.festival_name, 'Festival deleted') AS festival,
+             COUNT(t.ticket_id)::int AS nombre_tickets,
+             COALESCE(SUM(t.price), 0)::float AS revenus,
+             COALESCE(AVG(t.price), 0)::float AS prix_moyen
+      FROM concerts c
+      LEFT JOIN festivals f ON c.festival_id = f.festival_id
+      LEFT JOIN tickets t ON c.concert_id = t.concert_id
+      GROUP BY c.concert_id, f.festival_name
+      ORDER BY revenus DESC, c.concert_id;
+
+    [Query 3] Festival Revenue Summary (LEFT JOIN + Stored Function)
+    What it does: Summarizes concerts, tickets, and revenue per festival.
+
+      SELECT f.festival_id, f.festival_name, f.location,
+             COUNT(DISTINCT c.concert_id)::int AS nombre_concerts,
+             COUNT(t.ticket_id)::int AS nombre_tickets,
+             get_festival_revenue(f.festival_id)::float AS revenus
+      FROM festivals f
+      LEFT JOIN concerts c ON f.festival_id = c.festival_id
+      LEFT JOIN tickets t ON c.concert_id = t.concert_id
+      GROUP BY f.festival_id
+      ORDER BY revenus DESC, f.festival_id;
+
+    [Query 4] Sales by Ticket Type (COUNT, SUM, AVG, GROUP BY)
+    What it does: Compares VIP vs Regular ticket counts and revenue.
+
+      SELECT ticket_type,
+             COUNT(*)::int AS nombre_tickets,
+             COALESCE(SUM(price), 0)::float AS revenus,
+             COALESCE(AVG(price), 0)::float AS prix_moyen
+      FROM tickets
+      GROUP BY ticket_type
+      ORDER BY revenus DESC, ticket_type;
+
+    [Query 5] Above-Average Ticket Sales by Concert (Simple Subquery)
+    What it does: Lists concerts for tickets priced above the average price.
+
+      SELECT c.concert_name,
+             COALESCE(f.festival_name, 'Festival deleted') AS festival,
+             COUNT(t.ticket_id)::int AS nombre_tickets,
+             COALESCE(SUM(t.price), 0)::float AS revenus
+      FROM tickets t
+      JOIN concerts c ON t.concert_id = c.concert_id
+      LEFT JOIN festivals f ON c.festival_id = f.festival_id
+      WHERE t.price > (SELECT AVG(price) FROM tickets)
+      GROUP BY c.concert_id, c.concert_name, f.festival_name
+      ORDER BY revenus DESC, c.concert_id;
+
+    [Query 6] Artist Lineup & Revenue (4-Table LEFT JOIN + COUNT DISTINCT)
+    What it does: Shows how many concerts & ticket sales each artist has.
+
+      SELECT a.artist_name, a.genre, a.country,
+             COUNT(DISTINCT ca.concert_id)::int AS nombre_concerts,
+             COUNT(t.ticket_id)::int AS nombre_tickets,
+             COALESCE(SUM(t.price), 0)::float AS revenus
+      FROM artists a
+      LEFT JOIN concert_artists ca ON a.artist_id = ca.artist_id
+      LEFT JOIN concerts c ON ca.concert_id = c.concert_id
+      LEFT JOIN tickets t ON c.concert_id = t.concert_id
+      GROUP BY a.artist_id, a.artist_name, a.genre, a.country
+      ORDER BY nombre_concerts DESC, revenus DESC, a.artist_name;
+
+    [Query 7] Recent Ticket Audit Log (Trigger Output History)
+    What it does: Shows the latest 20 ticket changes saved by our trigger.
+
+      SELECT audit_id, ticket_id, concert_id, customer_name,
+             action, price::float AS price, changed_at
+      FROM ticket_audit_log
+      ORDER BY audit_id DESC
+      LIMIT 20;
+
+
+  3.5  PL/pgSQL Blocks (8 Blocks — Spec requires at least 5)
+  ---------------------------------------------------------
+  Copy the code from backend/procedures_and_triggers.sql and attach
+  a screenshot showing each one working:
+
+    Triggers (4)
+      1. trg_check_festival_dates  -> blocks end_date < start_date
+      2. trg_check_concert_dates   -> blocks concert outside festival dates
+      3. trg_validate_ticket       -> checks price > 0 & valid ticket_type
+      4. trg_audit_ticket_changes  -> logs SOLD / DELETED to ticket_audit_log
+
+    Stored Procedures (2)
+      5. delete_festival_cascade(p_festival_id)
+      6. delete_concert_cascade(p_concert_id)
+
+    Stored Functions (2)
+      7. sell_ticket(concert_id, customer, type, price, date)
+         Test in SQL Editor:
+         SELECT sell_ticket(201, 'Test User', 'VIP', 150.00, CURRENT_DATE);
+      8. get_festival_revenue(p_festival_id)
+         Test in SQL Editor:
+         SELECT get_festival_revenue(1);
+
+
+======================================================================
+4. SOFTWARE & SCREENSHOTS
+======================================================================
+
+  4.1  Database Connection Code
+  -----------------------------
+  Include and briefly explain these 3 files:
+
+    * backend/database.py -> _get_connection() using psycopg,
+                             DATABASE_URL, and SSL for Supabase Pooler
+    * api_client.py       -> _request() linking Flask to FastAPI
+    * start.py            -> starts FastAPI (port 8000) + Flask ($PORT)
+
+
+  4.2  Development Environment Screenshots
+  --------------------------------------
+  Take 1 screenshot each with a short 2-line caption:
+    [ ] Code editor (VS Code) showing project files
+    [ ] Supabase Table Editor + SQL Editor
+    [ ] Render dashboard / live deployment logs
+
+
+  4.3  Application UI Screenshots + Code
+  --------------------------------------
+  For each page below, attach a screenshot of the screen, 2-3 sentences
+  explaining it, and the matching route code from app.py / backend/main.py:
+
+    [ ] Login page           (templates/login.html)
+    [ ] Dashboard            (templates/dashboard.html — Admin vs Customer)
+    [ ] Festivals CRUD       (templates/festivals.html)
+    [ ] Concerts & Lineup    (templates/concerts.html)
+    [ ] Artists CRUD         (templates/artists.html)
+    [ ] Tickets & Sales      (templates/tickets.html)
+    [ ] Users & Roles        (templates/users.html)
+    [ ] Reports & Audit Log  (templates/reports.html)
+    [ ] 403 Access Denied    (templates/403.html — optional bonus)
+
+
+======================================================================
+5. FINAL SUBMISSION CHECKLIST (BEFORE 20 DECEMBER 2026)
+======================================================================
+
+  [ ] Push all final code files to GitHub (including schema.sql,
+      procedures_and_triggers.sql, database.py, reports.html, and
+      this REPORT_GUIDE.txt).
+  [ ] Upload the ER Diagram file and SQL/Report docs into the GitHub repo.
+  [ ] Add all teammates as collaborators on GitHub, Supabase, and Render.
+  [ ] Switch the GitHub repository to PUBLIC before submitting.
+  [ ] Paste the public GitHub URL and live Render URL into the report.

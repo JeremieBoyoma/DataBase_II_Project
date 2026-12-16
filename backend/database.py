@@ -792,26 +792,33 @@ def delete_ticket(ticket_id):
 def get_reports():
     if DATABASE_URL:
         with _get_connection() as conn:
+            # Query 1: Overall ticket KPIs (COUNT, SUM, AVG)
             totals = conn.execute(
                 """
                 SELECT COUNT(*)::int AS total_tickets,
-                       COALESCE(SUM(price), 0)::float AS revenus_totaux
+                       COALESCE(SUM(price), 0)::float AS revenus_totaux,
+                       COALESCE(AVG(price), 0)::float AS prix_moyen
                 FROM tickets
                 """
             ).fetchone()
+
+            # Query 2: Sales, revenue, and average price by concert (LEFT JOIN + GROUP BY + ORDER BY)
             concert_rows = conn.execute(
                 """
                 SELECT c.concert_id, c.festival_id, c.concert_name, c.concert_date, c.venue,
                        COALESCE(f.festival_name, 'Festival deleted') AS festival,
                        COUNT(t.ticket_id)::int AS nombre_tickets,
-                       COALESCE(SUM(t.price), 0)::float AS revenus
+                       COALESCE(SUM(t.price), 0)::float AS revenus,
+                       COALESCE(AVG(t.price), 0)::float AS prix_moyen
                 FROM concerts c
                 LEFT JOIN festivals f ON c.festival_id = f.festival_id
                 LEFT JOIN tickets t ON c.concert_id = t.concert_id
                 GROUP BY c.concert_id, f.festival_name
-                ORDER BY c.concert_id
+                ORDER BY revenus DESC, c.concert_id
                 """
             ).fetchall()
+
+            # Query 3: Festival summary using stored function get_festival_revenue()
             festival_rows = conn.execute(
                 """
                 SELECT f.festival_id, f.festival_name, f.location, f.start_date, f.end_date,
@@ -822,13 +829,70 @@ def get_reports():
                 LEFT JOIN concerts c ON f.festival_id = c.festival_id
                 LEFT JOIN tickets t ON c.concert_id = t.concert_id
                 GROUP BY f.festival_id
-                ORDER BY f.festival_id
+                ORDER BY revenus DESC, f.festival_id
+                """
+            ).fetchall()
+
+            # Query 4: Ticket sales breakdown by ticket_type (COUNT, SUM, AVG, GROUP BY)
+            ticket_type_rows = conn.execute(
+                """
+                SELECT ticket_type,
+                       COUNT(*)::int AS nombre_tickets,
+                       COALESCE(SUM(price), 0)::float AS revenus,
+                       COALESCE(AVG(price), 0)::float AS prix_moyen
+                FROM tickets
+                GROUP BY ticket_type
+                ORDER BY revenus DESC, ticket_type
+                """
+            ).fetchall()
+
+            # Query 5: Above-average ticket sales by concert (Simple 1-line Subquery + JOIN)
+            top_concert_rows = conn.execute(
+                """
+                SELECT c.concert_name,
+                       COALESCE(f.festival_name, 'Festival deleted') AS festival,
+                       COUNT(t.ticket_id)::int AS nombre_tickets,
+                       COALESCE(SUM(t.price), 0)::float AS revenus
+                FROM tickets t
+                JOIN concerts c ON t.concert_id = c.concert_id
+                LEFT JOIN festivals f ON c.festival_id = f.festival_id
+                WHERE t.price > (SELECT AVG(price) FROM tickets)
+                GROUP BY c.concert_id, c.concert_name, f.festival_name
+                ORDER BY revenus DESC, c.concert_id
+                """
+            ).fetchall()
+
+            # Query 6: Artist lineup & revenue summary (4-table JOIN + COUNT DISTINCT + SUM)
+            artist_rows = conn.execute(
+                """
+                SELECT a.artist_name, a.genre, a.country,
+                       COUNT(DISTINCT ca.concert_id)::int AS nombre_concerts,
+                       COUNT(t.ticket_id)::int AS nombre_tickets,
+                       COALESCE(SUM(t.price), 0)::float AS revenus
+                FROM artists a
+                LEFT JOIN concert_artists ca ON a.artist_id = ca.artist_id
+                LEFT JOIN concerts c ON ca.concert_id = c.concert_id
+                LEFT JOIN tickets t ON c.concert_id = t.concert_id
+                GROUP BY a.artist_id, a.artist_name, a.genre, a.country
+                ORDER BY nombre_concerts DESC, revenus DESC, a.artist_name
+                """
+            ).fetchall()
+
+            # Query 7: Recent ticket changes logged automatically by trg_audit_ticket_changes
+            audit_rows = conn.execute(
+                """
+                SELECT audit_id, ticket_id, concert_id, customer_name,
+                       action, price::float AS price, changed_at
+                FROM ticket_audit_log
+                ORDER BY audit_id DESC
+                LIMIT 20
                 """
             ).fetchall()
 
         return {
             "total_tickets": totals["total_tickets"],
             "revenus_totaux": totals["revenus_totaux"],
+            "prix_moyen": totals["prix_moyen"],
             "rapport_concerts": [
                 {
                     "concert": {
@@ -843,6 +907,7 @@ def get_reports():
                     "festival": row["festival"],
                     "nombre_tickets": row["nombre_tickets"],
                     "revenus": row["revenus"],
+                    "prix_moyen": row["prix_moyen"],
                 }
                 for row in concert_rows
             ],
@@ -861,38 +926,109 @@ def get_reports():
                 }
                 for row in festival_rows
             ],
+            "rapport_types_tickets": ticket_type_rows,
+            "concerts_au_dessus_moyenne": top_concert_rows,
+            "rapport_artistes": artist_rows,
+            "audit_logs": audit_rows,
         }
 
     concerts = get_concerts()
     festivals = get_festivals()
+    artists = get_artists()
     tickets = get_tickets()
+    total_rev = sum(t["price"] for t in tickets)
+    avg_price = (total_rev / len(tickets)) if tickets else 0.0
+
+    concert_summary = []
+    for concert in concerts:
+        c_tickets = [t for t in tickets if t["concert_id"] == concert["concert_id"]]
+        c_rev = sum(t["price"] for t in c_tickets)
+        concert_summary.append({
+            "concert": concert,
+            "festival": concert["festival_name"],
+            "nombre_tickets": len(c_tickets),
+            "revenus": c_rev,
+            "prix_moyen": (c_rev / len(c_tickets)) if c_tickets else 0.0,
+        })
+    concert_summary.sort(key=lambda item: (-item["revenus"], item["concert"]["concert_id"]))
+
+    top_concerts = []
+    for concert in concerts:
+        above_avg = [
+            t for t in tickets
+            if t["concert_id"] == concert["concert_id"] and t["price"] > avg_price
+        ]
+        if above_avg:
+            top_concerts.append({
+                "concert_name": concert["concert_name"],
+                "festival": concert["festival_name"],
+                "nombre_tickets": len(above_avg),
+                "revenus": sum(t["price"] for t in above_avg),
+            })
+    top_concerts.sort(key=lambda item: (-item["revenus"], item["concert_name"]))
+
+    type_groups = {}
+    for ticket in tickets:
+        tt = ticket["ticket_type"]
+        type_groups.setdefault(tt, []).append(ticket["price"])
+    ticket_types = sorted(
+        [
+            {
+                "ticket_type": tt,
+                "nombre_tickets": len(prices),
+                "revenus": sum(prices),
+                "prix_moyen": sum(prices) / len(prices),
+            }
+            for tt, prices in type_groups.items()
+        ],
+        key=lambda item: (-item["revenus"], item["ticket_type"]),
+    )
+
+    artist_summary = []
+    for artist in artists:
+        a_concert_ids = {
+            link["concert_id"]
+            for link in CONCERT_ARTISTS
+            if link["artist_id"] == artist["artist_id"]
+        }
+        a_tickets = [t for t in tickets if t["concert_id"] in a_concert_ids]
+        artist_summary.append({
+            "artist_name": artist["artist_name"],
+            "genre": artist["genre"],
+            "country": artist["country"],
+            "nombre_concerts": len(a_concert_ids),
+            "nombre_tickets": len(a_tickets),
+            "revenus": sum(t["price"] for t in a_tickets),
+        })
+    artist_summary.sort(key=lambda item: (-item["nombre_concerts"], -item["revenus"], item["artist_name"]))
+
+    festival_summary = [
+        {
+            "festival": festival,
+            "nombre_concerts": len([c for c in concerts if c["festival_id"] == festival["festival_id"]]),
+            "nombre_tickets": len([
+                t for t in tickets
+                if t["concert_id"] in {c["concert_id"] for c in concerts if c["festival_id"] == festival["festival_id"]}
+            ]),
+            "revenus": sum(
+                t["price"] for t in tickets
+                if t["concert_id"] in {c["concert_id"] for c in concerts if c["festival_id"] == festival["festival_id"]}
+            ),
+        }
+        for festival in festivals
+    ]
+    festival_summary.sort(key=lambda item: (-item["revenus"], item["festival"]["festival_id"]))
+
     return {
         "total_tickets": len(tickets),
-        "revenus_totaux": sum(t["price"] for t in tickets),
-        "rapport_concerts": [
-            {
-                "concert": concert,
-                "festival": concert["festival_name"],
-                "nombre_tickets": len([t for t in tickets if t["concert_id"] == concert["concert_id"]]),
-                "revenus": sum(t["price"] for t in tickets if t["concert_id"] == concert["concert_id"]),
-            }
-            for concert in concerts
-        ],
-        "rapport_festivals": [
-            {
-                "festival": festival,
-                "nombre_concerts": len([c for c in concerts if c["festival_id"] == festival["festival_id"]]),
-                "nombre_tickets": len([
-                    t for t in tickets
-                    if t["concert_id"] in {c["concert_id"] for c in concerts if c["festival_id"] == festival["festival_id"]}
-                ]),
-                "revenus": sum(
-                    t["price"] for t in tickets
-                    if t["concert_id"] in {c["concert_id"] for c in concerts if c["festival_id"] == festival["festival_id"]}
-                ),
-            }
-            for festival in festivals
-        ],
+        "revenus_totaux": total_rev,
+        "prix_moyen": avg_price,
+        "rapport_concerts": concert_summary,
+        "rapport_festivals": festival_summary,
+        "rapport_types_tickets": ticket_types,
+        "concerts_au_dessus_moyenne": top_concerts,
+        "rapport_artistes": artist_summary,
+        "audit_logs": deepcopy(list(reversed(TICKET_AUDIT_LOG[-20:]))),
     }
 
 

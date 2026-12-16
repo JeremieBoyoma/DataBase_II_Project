@@ -526,8 +526,13 @@ def reports():
         "reports.html",
         rapport_concerts=rapport["rapport_concerts"],
         rapport_festivals=rapport["rapport_festivals"],
+        rapport_types_tickets=rapport["rapport_types_tickets"],
+        concerts_au_dessus_moyenne=rapport["concerts_au_dessus_moyenne"],
+        rapport_artistes=rapport["rapport_artistes"],
+        audit_logs=rapport["audit_logs"],
         total_tickets=rapport["total_tickets"],
         revenus_totaux=rapport["revenus_totaux"],
+        prix_moyen=rapport["prix_moyen"],
     )
 
 
