@@ -395,3 +395,9 @@ def delete_ticket(ticket_id: int):
 def get_reports():
     """Generate ticket sales and revenue summaries using SQL aggregations."""
     return db.get_reports()
+
+
+@app.get("/audit-logs", tags=["Reports"])
+def get_audit_logs():
+    """Return recent ticket sales/deletion records logged by database triggers."""
+    return db.get_audit_logs()

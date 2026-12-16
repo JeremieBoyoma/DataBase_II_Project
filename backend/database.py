@@ -136,6 +136,8 @@ TICKETS = [
      "ticket_type": "Regular", "price": 95.00, "purchase_date": "2026-10-16"},
 ]
 
+TICKET_AUDIT_LOG = []
+
 
 def _next_id(rows, pk_name):
     return max((row[pk_name] for row in rows), default=0) + 1
@@ -397,34 +399,14 @@ def update_festival(festival_id, festival_name, location, start_date, end_date):
 def delete_festival(festival_id):
     if DATABASE_URL:
         with _get_connection() as conn:
-            with conn.transaction():
-                conn.execute(
-                    """
-                    DELETE FROM tickets
-                    WHERE concert_id IN (
-                        SELECT concert_id FROM concerts WHERE festival_id = %s
-                    )
-                    """,
-                    (festival_id,),
-                )
-                conn.execute(
-                    """
-                    DELETE FROM concert_artists
-                    WHERE concert_id IN (
-                        SELECT concert_id FROM concerts WHERE festival_id = %s
-                    )
-                    """,
-                    (festival_id,),
-                )
-                conn.execute(
-                    "DELETE FROM concerts WHERE festival_id = %s",
-                    (festival_id,),
-                )
-                deleted = conn.execute(
-                    "DELETE FROM festivals WHERE festival_id = %s RETURNING festival_id",
-                    (festival_id,),
-                ).fetchone()
-        return deleted is not None
+            exists = conn.execute(
+                "SELECT 1 FROM festivals WHERE festival_id = %s",
+                (festival_id,),
+            ).fetchone()
+            if not exists:
+                return False
+            conn.execute("CALL delete_festival_cascade(%s::integer)", (festival_id,))
+        return True
 
     global FESTIVALS, CONCERTS, CONCERT_ARTISTS, TICKETS
     if not _find_by_pk(FESTIVALS, "festival_id", festival_id):
@@ -687,14 +669,14 @@ def update_concert(concert_id, festival_id, concert_name, concert_date, venue, a
 def delete_concert(concert_id):
     if DATABASE_URL:
         with _get_connection() as conn:
-            with conn.transaction():
-                conn.execute("DELETE FROM tickets WHERE concert_id = %s", (concert_id,))
-                conn.execute("DELETE FROM concert_artists WHERE concert_id = %s", (concert_id,))
-                deleted = conn.execute(
-                    "DELETE FROM concerts WHERE concert_id = %s RETURNING concert_id",
-                    (concert_id,),
-                ).fetchone()
-        return deleted is not None
+            exists = conn.execute(
+                "SELECT 1 FROM concerts WHERE concert_id = %s",
+                (concert_id,),
+            ).fetchone()
+            if not exists:
+                return False
+            conn.execute("CALL delete_concert_cascade(%s::integer)", (concert_id,))
+        return True
 
     global CONCERTS, CONCERT_ARTISTS, TICKETS
     if not _find_by_pk(CONCERTS, "concert_id", concert_id):
@@ -751,11 +733,7 @@ def add_ticket(concert_id, customer_name, ticket_type, price, purchase_date):
     if DATABASE_URL:
         with _get_connection() as conn:
             created = conn.execute(
-                """
-                INSERT INTO tickets (concert_id, customer_name, ticket_type, price, purchase_date)
-                VALUES (%s, %s, %s, %s, %s)
-                RETURNING ticket_id
-                """,
+                "SELECT sell_ticket(%s::integer, %s::varchar, %s::varchar, %s::numeric, %s::date) AS ticket_id",
                 (concert_id, customer_name, ticket_type, price, str(purchase_date)),
             ).fetchone()
         return get_ticket_by_id(created["ticket_id"])
@@ -769,6 +747,15 @@ def add_ticket(concert_id, customer_name, ticket_type, price, purchase_date):
         "purchase_date": str(purchase_date),
     }
     TICKETS.append(ticket)
+    TICKET_AUDIT_LOG.append({
+        "audit_id": _next_id(TICKET_AUDIT_LOG, "audit_id"),
+        "ticket_id": ticket["ticket_id"],
+        "concert_id": concert_id,
+        "customer_name": customer_name,
+        "action": "SOLD",
+        "price": float(price),
+        "changed_at": str(purchase_date),
+    })
     return get_ticket_by_id(ticket["ticket_id"])
 
 
@@ -782,9 +769,20 @@ def delete_ticket(ticket_id):
         return deleted is not None
 
     global TICKETS
-    before = len(TICKETS)
+    target = _find_by_pk(TICKETS, "ticket_id", ticket_id)
+    if not target:
+        return False
     TICKETS = [t for t in TICKETS if t["ticket_id"] != ticket_id]
-    return len(TICKETS) < before
+    TICKET_AUDIT_LOG.append({
+        "audit_id": _next_id(TICKET_AUDIT_LOG, "audit_id"),
+        "ticket_id": target["ticket_id"],
+        "concert_id": target["concert_id"],
+        "customer_name": target["customer_name"],
+        "action": "DELETED",
+        "price": float(target["price"]),
+        "changed_at": str(target["purchase_date"]),
+    })
+    return True
 
 
 # ------------------------------------------------------------------
@@ -819,7 +817,7 @@ def get_reports():
                 SELECT f.festival_id, f.festival_name, f.location, f.start_date, f.end_date,
                        COUNT(DISTINCT c.concert_id)::int AS nombre_concerts,
                        COUNT(t.ticket_id)::int AS nombre_tickets,
-                       COALESCE(SUM(t.price), 0)::float AS revenus
+                       get_festival_revenue(f.festival_id)::float AS revenus
                 FROM festivals f
                 LEFT JOIN concerts c ON f.festival_id = c.festival_id
                 LEFT JOIN tickets t ON c.concert_id = t.concert_id
@@ -896,4 +894,19 @@ def get_reports():
             for festival in festivals
         ],
     }
+
+
+def get_audit_logs():
+    if DATABASE_URL:
+        with _get_connection() as conn:
+            return conn.execute(
+                """
+                SELECT audit_id, ticket_id, concert_id, customer_name,
+                       action, price::float AS price, changed_at
+                FROM ticket_audit_log
+                ORDER BY audit_id DESC
+                LIMIT 50
+                """
+            ).fetchall()
+    return deepcopy(list(reversed(TICKET_AUDIT_LOG[-50:])))
 
